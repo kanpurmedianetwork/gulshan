@@ -44,7 +44,7 @@ export function MembershipSection({
     'UPI / Scan & Pay',
   );
   const [paymentReference, setPaymentReference] = useState('');
-  const [paymentDate, setPaymentDate] = useState(new Date().toISOString().slice(0, 10));
+  const [paymentDate, setPaymentDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [place, setPlace] = useState('Noida');
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [photoDataUrl, setPhotoDataUrl] = useState<string | undefined>(undefined);
