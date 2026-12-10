@@ -74,12 +74,7 @@ export function App() {
           />
         )}
 
-        {activeTab === 'membership' && (
-          <MembershipSection
-            applications={portal.membershipApplications}
-            onSubmitApplication={portal.submitMembershipApplication}
-          />
-        )}
+        {activeTab === 'membership' && <MembershipSection />}
 
         {activeTab === 'estate' && (
           <EstateSection
