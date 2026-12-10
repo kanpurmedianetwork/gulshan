@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Premium & Ultra Luxury Flats in Noida | Gulshan Dynasty</title>
+  <meta name="description" content="Discover Gulshan Dynasty, offering ultra-luxury flats in Noida with exquisite designs, premium amenities and an exclusive lifestyle."/>
+  
+  
+  <link rel="icon" href="images/favicon.png" type="image/jpg" sizes="16x16">
+
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+	
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V24Z26FWBL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-V24Z26FWBL');
+</script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora&amp;display=swap" rel="stylesheet">
+
+<link rel="alternate" hreflang="en-IN" href="https://www.gulshandynasty.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+ <link rel="stylesheet" href="css/animate.css">
+ <script type="text/javascript">
+var ck_name = /^[A-Za-z0-9 ]{3,30}$/;
+var ck_email = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i
+var ck_phone = /^[0-9_]{8,13}$/;
+var ck_message = /^[A-Za-z0-9 ]{3,300}$/;
+var ck_City = /^[A-Za-z0-9 ]{1,300}$/;
+var ck_Project = /^[A-Za-z0-9 ]{1,300}$/;
+
+function validate(form){
+var name = form.FirstName.value;
+ var email = form.EmailID.value;
+ var phone = form.MobileNo.value;
+ var City = form.City.value;
+ var Project = form.Project.value;
+
+
+ var errors = [];
+
+ if (!ck_name.test(name)) {
+  errors[errors.length] = "You must enter a valid Name .";
+ }
+
+
+ if (!ck_phone.test(phone)) {
+  errors[errors.length] = "You must enter a valid Phone Number.";
+ }
+if (!ck_email.test(email)) {
+  errors[errors.length] = "You must enter a valid Email Address.";
+ }
+
+
+ if (!ck_City.test(City)) {
+  errors[errors.length] = "You must enter a valid City.";
+ }
+
+if (!ck_Project.test(Project)) {
+  errors[errors.length] = "You must enter a valid Project.";
+ }
+
+
+
+
+ if (errors.length > 0) {
+  reportErrors(errors);
+  return false;
+ }
+
+ return true;
+}
+
+function reportErrors(errors){
+ var msg = "Please Enter Valide Data...\n";
+ for (var i = 0; i<errors.length; i++) {
+  var numError = i + 1;
+  msg += "\n" + numError + ". " + errors[i];
+ }
+ alert(msg);
+}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3369381523120192');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3369381523120192&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --><meta name="robots" content="index, follow">
+<meta name="copyright" content="Gulshan Group">
+<meta name="publisher" content="Gulshan Groip">
+<meta name="expires" content="0">
+<meta name="revisit-after" content="2 days">
+<!--<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>-->
+<meta name="geo.region" content="NCR" />
+<meta name="geo.placename" content="Noida" />
+<meta name="city" content="Noida">
+<meta name="country" content="India">
+<meta name="zipcode" content="201301">
+<meta property="og:type" content="Website">
+<meta property="og:site_name" content="Gulshan Dynasty Noida" />
+<meta property="og:title" content="Premium & Ultra Luxury Flats in Noida | Gulshan Dynasty">
+<meta property="og:description" content="Discover Gulshan Dynasty, offering ultra-luxury flats in Noida with exquisite designs, premium amenities and an exclusive lifestyle.">
+<meta property="og:url" content="https://www.gulshandynasty.com">
+<meta property="og:logo" content="https://www.gulshandynasty.com/images/logo.webp" />
+<meta property="og:image" content="https://www.gulshandynasty.com/images/overview.webp"/>
+<link rel="canonical" href="https://www.gulshandynasty.com" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3369381523120192');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3369381523120192&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+
+<div id="mySidenav" class="sidenav">
+<!--  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a> -->
+  <a href="index.php">HOME</a>
+<a href="about-us.php">ABOUT US</a>
+
+<a href="amenities.php">AMENITIES</a>
+<a href="project-information.php">PROJECT INFORMATION</a>
+<a href="location-map.php">LOCATION</a>
+
+<a href="site-plan.php">SITE PLAN</a>
+<!-- <a href="project-handover.php" style="text-transform:uppercase;">Handover Moments</a> -->
+<a href="https://gulshangroup.com/in-the-news/" target="_blank">NEWS</a>
+<a href="https://gulshangroup.com/events/" target="_blank">EVENTS</a>
+
+  <ul class="social-header">
+  <li><a href="https://www.facebook.com/GulshanDynastyOfficial/"  target="_blank"> <img src="images/fb-icon.webp" alt="facebook icon"> </a> </li>
+  <li><a href="https://www.instagram.com/gulshandynasty/?hl=en"  target="_blank"> <img src="images/insta-icon.webp" alt="Instagram Icon"> </a> </li>
+  <li><a href="https://www.youtube.com/@Gulshangroup" target="_blank"> <img src="images/youtube-icon.webp" alt="YouTube Icon"> </a> </li>
+  </ul>
+</div>
+<span class="navicon" onclick="toggleNav()">&#9776;</span>
+
+
+<div class="logo">
+<a href="index.php"><img src="images/logo.webp" alt="Gulshan Dyansty Logo" class=""></a>
+</div>
+
+
+
+ <div class="enquiry_now"><a href="javascript:;" data-toggle="modal" data-target="#myModal">Get an Exclusive Sneak Peak</a></div>
+
+
+<div style="clear: both;"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.gulshandynasty.com/#LocalBusiness",
+  "url": "https://www.gulshandynasty.com",
+  "legalName": "Gulshan Dynasty",
+  "name": "Gulshan Dynasty",
+  "description": "Gulshan Dynasty is an ultra-luxury residential project spread across 5.8 acres in Sector 144, Noida, featuring approximately 204 residences across 3 towers with 34 floors each.",
+  "image": "https://www.gulshandynasty.com/images/project-information.webp",
+  "logo": "https://www.gulshandynasty.com/images/logo.webp",
+  "telephone": "+91-8010444888",
+  "email": "luxury@gulshangroup.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "GH-03D, Sector 144",
+    "addressLocality": "Noida",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN",
+    "postalCode": "201306"
+  }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "brand": {
+    "@type": "Brand",
+    "name": "Gulshan Group"
+  },
+  "name": "Gulshan Dynasty",
+  "url": "https://www.gulshandynasty.com",
+  "image": "https://www.gulshandynasty.com/images/project-information.webp",
+  "description": "Explore Gulshan Dynasty, offering premium and ultra-luxury flats in Sector 144, Noida, with exquisite design and exclusive amenities."
+}
+</script>
+
+<section class="banner">
+  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img class="d-block w-100" src="images/banner-1.webp" alt="premium apartment in Noida">
+        <div class="carousel-caption d-none d-md-block">
+
+          <p class="wow fadeInUp" data-wow-delay="0.4s">a dream. a destination. a dynasty.</p>
+           <h5 class="wow fadeInUp" data-wow-delay="0.5s">worth your name</h5>
+  </div>
+      </div>
+      <div class="carousel-item">
+        <img class="d-block w-100" src="images/banner-2.webp" alt="ultra luxury flats">
+        <div class="carousel-caption d-none d-md-block">
+          <p class="wow fadeInUp" data-wow-delay="0.4s">for every </p>
+<h5 class="wow fadeInUp" data-wow-delay="0.5s">mood and every occasion</h5>
+  </div>
+      </div>
+      <div class="carousel-item">
+        <img class="d-block w-100" src="images/banner-3.webp" alt="luxurious flats in Noida">
+        <div class="carousel-caption d-none d-md-block">
+          <p class="wow fadeInUp" data-wow-delay="0.4s">AESTHETICALLY DESIGNED ELEGANCE</p>
+<h5 class="wow fadeInUp" data-wow-delay="0.5s">
+ BEFITTING A KINGDOM</h5>
+    </div>
+      </div>
+
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+</section>
+<div style="width:100%; float:right;background: #ebe8e6;
+    margin-bottom: 50px;">
+  <h1 class="wow fadeInRight" data-wow-delay="0.5s" style="font-size: 20px;
+    position: relative;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 20px 0px; float:right;">Project completion certificate received</h1>
+</div>
+<section class="overview">
+  <div class="container">
+    <div class="row alignitems">
+
+      <div class="col-md-6">
+
+        <img src="images/overview.webp" alt="exclusive flats in Noida" class="img-fluid mt-3 mb-5 wow fadeInLeft" data-wow-delay="0.5s">
+
+
+        </div>
+        <div class="col-md-6">
+          <h2 class="wow fadeInRight" data-wow-delay="0.5s">HORIZON EMBRACING OPULENCE</h2>
+          <p class="wow fadeInUp" data-wow-delay="0.5s">Spread over five acres of lush green surroundings within its circumference overlooking acres of uninterrupted greens, providing panoramic views of natural extravagance along with abundance of unparalleled luxury that decorates the impeccable persona of Gulshan Dynasty, Noida with grace.
+Ensconced in the soul of nature and sustainability, this uber luxury project is the First IGBC Platinum-Rated Green Home project of Delhi NCR. This jewel in our crown that exudes excellence in every details also stands out for being delivered before time despite being a magnum opus project.
+</p>
+
+           <img src="images/project.webp" alt="project" class="img-fluid mt-3 mb-5">
+
+
+          </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="" id="a_complete">
+    <div class="container">
+
+    <div class="row">
+     <div class="col-md-12">
+        <h2 class="text-center wow fadeInDown" data-wow-delay="0.5s">gulshan dynasty</h2>
+        <p class="wow fadeInUp" data-wow-delay="0.5s" style="font-size:18px;">A complete neighbourhood to compliment your lifestyle</p>
+      </div>
+    </div>
+
+      <div class="row">
+<div class="col-md-12">
+
+        <div class="a_complete">
+
+		           <div class="number-area">
+                <ul>
+                     <li>
+                         <p class="counter">5.8</p><span>ACRES</span></li>
+                     <li>
+                         <p class="counter">3</p><span style="text-transform: uppercase;">TOWERS</span></li>
+                     <li>
+                         <p class="counter">34</p><span style="text-transform: uppercase;"> floors</span></li>
+                     <li>
+                         <p class="counter">198</p><span style="text-transform: uppercase;">apartments</span></li>
+                         <li>
+                             <p class="counter">6</p><span style="text-transform: uppercase;">duplexes</span></li>
+
+                 </ul>
+           </div>
+
+         </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="key-benefits">
+  <div class="container">
+
+    <div class="row alignitems">
+      <div class="col-md-4 ">
+         <img src="images/key-image.webp" alt="Ultra luxury home's location advantage" class="img-fluid">
+      </div>
+  <div class="col-md-8 double-bg-header">
+      <div class="double-bg-heading wow fadeInRight" data-wow-delay="0.5s">WHY SECTOR 144 NOIDA?</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 col-6 text-center wow fadeInUp" data-wow-delay="0.3s">
+         <img src="images/key-1.webp" alt="University" class="img-fluid">
+         <p>University </p>
+      </div>
+      <div class="col-md-3 col-6 text-center wow fadeInUp" data-wow-delay="0.5s">
+         <img src="images/key-2.webp" alt="Metro" class="img-fluid">
+         <p>Metro</p>
+      </div>
+      <div class="col-md-3 col-6 text-center wow fadeInUp" data-wow-delay="0.7s">
+         <img src="images/key-3.webp" alt="Shopping" class="img-fluid">
+         <p>Shopping</p>
+      </div>
+      <div class="col-md-3 col-6 text-center wow fadeInUp" data-wow-delay="0.9s">
+         <img src="images/key-4.webp" alt="Hospital" class="img-fluid">
+         <p>Hospital</p>
+      </div>
+      </div>
+      </div>
+      </section>
+
+
+
+
+
+
+
+
+              <section class="gallery">
+
+
+
+
+            <div class="row">
+
+
+                  <div class="col-md-12 text-center">
+                    <h3>Feature wall</h3>
+                     </div>
+                       </div>
+                    <div class="row">
+                  <div class="projects owl-carousel owl-theme">
+                    <div class="item">
+                       <a href="images/gulshan-dynasty-gallery-1.webp" data-fancybox="Gallery">
+                      <img src="images/gulshan-dynasty-gallery-1.webp" alt="premium flats in Noida" class="img-fluid">
+                    </a>
+                    </div>
+
+                    <div class="item">
+                       <a href="images/gulshan-dynasty-gallery-2.webp" data-fancybox="Gallery">
+                      <img src="images/gulshan-dynasty-gallery-2.webp" alt="premium apartment in Noida" class="img-fluid">
+                    </a>
+                    </div>
+
+
+                    <div class="item">
+                       <a href="images/gulshan-dynasty-gallery-3.webp" data-fancybox="Gallery">
+                      <img src="images/gulshan-dynasty-gallery-3.webp" alt="premium project in Noida" class="img-fluid">
+                    </a>
+                    </div>
+
+
+                    <div class="item">
+                       <a href="images/gulshan-dynasty-gallery-4.webp" data-fancybox="Gallery">
+                      <img src="images/gulshan-dynasty-gallery-4.webp" alt="ultra luxury flats" class="img-fluid">
+                    </a>
+                    </div>
+
+
+                    <div class="item">
+                       <a href="images/gulshan-dynasty-gallery-5.webp" data-fancybox="Gallery">
+                      <img src="images/gulshan-dynasty-gallery-5.webp" alt="luxurious Housing complex" class="img-fluid">
+                    </a>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+                  </div>
+                </div>
+
+              </section>
+
+
+<section class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h2>Corporate Office:  </h2>
+
+<p>7th Floor, Plot No. C3-E1, Gulshan One29, Sector 129, Noida - 201304(U.P.), India</p>
+
+<h2 class="mt-5">Site Office:</h2>
+
+<p>GH - 03D, Sector 144, Noida, Uttar Pradesh - 201306 <p>
+
+  <p class="mt-5"><span> <img src="images/email.webp" alt="Email"> </span> Luxury@gulshangroup.com</p>
+    <p class="mt-2"><span><img src="images/call.webp" alt="Call"></span> 8010444888</p>
+      </div>
+
+      <div class="col-md-4">
+        <h2>Quick Links</h2>
+        <ul class="footer-ling">
+          <li><a href="/">HOME</a> </li>
+<li><a href="about-us.php">ABOUT US</a> </li>
+
+<li><a href="amenities.php">AMENITIES</a> </li>
+<li><a href="project-information.php">PROJECT INFORMATION</a> </li>
+<li><a href="location-map.php">LOCATION</a> </li>
+
+<li><a href="site-plan.php">SITE PLAN</a> </li>
+
+<li><a href="https://gulshangroup.com/in-the-news/" target="_blank">NEWS</a> </li>
+<li><a href="https://gulshangroup.com/events/" target="_blank">EVENTS</a> </li>
+ 
+  </ul>
+
+      </div>
+
+    </div>
+<div class="row mt-5">
+    <div class="col-md-10">
+      <p class="wow fadeInUp animated" data-wow-delay="0.2s" style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInUp;">RERA APPROVED: <strong>UPRERAPRJ950870</strong></br><span style="font-size:12px;">Website of UP RERA : www.up-rera.in</span></p>
+</div>
+<div class="col-md-2">
+
+<ul class="social">
+<li><a href="https://www.facebook.com/GulshanDynastyOfficial/" target="_blank"> <img src="images/fb-icon.webp" alt="Facebook"> </a> </li>
+<li><a href="https://www.instagram.com/gulshandynasty/?hl=en"  target="_blank"> <img src="images/insta-icon.webp" alt="Instagram"> </a> </li>
+<li><a href="https://www.youtube.com/@Gulshangroup" target="_blank"> <img src="images/youtube-icon.webp" alt="Youtube"> </a> </li>
+</ul>
+
+</div>
+</div>
+
+
+  </div>
+</section>
+<section class="footer-2">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12  text-center">
+        <p class="text-center" style="margin-bottom:0px;"> <a href="privacy-policy.php">Privacy Policy </a> | Copyright 2025 gulshandynasty.com All rights reserved.</p>
+      </div>
+      </div>
+      </div>
+      </section>
+
+
+
+      <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+          <div class="modal-content">
+            <div class="modal-header">
+
+              <h4 class="modal-title" align="center">Get Complete Information</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+              <div id="eresult"></div>
+            </div>
+            <div class="modal-body">
+
+      <form id="mrova-contactform" action="sendqform.php" onSubmit="return validate(this);" name="form" method="post">
+                <div class="login-input">
+                  <input type="text" placeholder="FIRST NAME *" name="name" class="form-control">
+                </div>
+                <div class="login-input">
+                  <input type="text" placeholder="LAST NAME *" name="l_name" class="form-control">
+                </div>
+                <div class="login-input">
+                  <input type="text" placeholder="YOUR EMAIL" name="email" class="form-control">
+                </div>
+                <div class="login-input">
+                  <input type="text" placeholder="MOBILE No" name="mobile" maxlength="10" onkeypress='return event.charCode >= 48 && event.charCode <= 57' class="form-control">
+                </div>
+                <div class="login-input1">
+                  <input type="location" placeholder="LOCATION" name="location" class="form-control"  >
+
+                </div>
+
+                <textarea placeholder="YOUR MESSAGE" name="message"></textarea>
+
+      			  <div class="clear"></div>
+      		    <div class="login-input1" style="margin-bottom: 10px;">
+                  <p class="pttc">Preferred time to connect</p>
+                  <select name="time_to_connect" class="form-control">
+                    <option value="9AM-12PM">9AM-12PM</option>
+                    <option value="12PM-3PM">12PM-3PM</option>
+                    <option value="3PM-6PM">3PM-6PM</option>
+                  </select>
+      			    <div class="clear"></div>
+              </div>
+
+      		  <div class="clear"></div>
+
+      		  <div class="login-input1">
+
+      		  <input type="checkbox" name="agree"  value="Bike" class="checkbox" style="padding:8px;"/> Yes, I agree that the above mentioned details are true to my knowledge. I permit Team Dynasty to contact me on the information provided.</div>
+
+                <input type="submit" name="send" value="Submit"  class="but">
+              </form>
+            </div>
+            <div class="clear"></div>
+          </div>
+        </div>
+      </div>
+
+
+<script src="js/jquery.min.js"></script>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+<script type="text/javascript">
+$('.carousel').carousel({
+interval: 2000;
+ pause: "false";
+})
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+ <script src="js/wow.js" type="text/javascript"></script>
+
+
+	 <script>
+    wow = new WOW(
+      {
+        animateClass: 'animated',
+        offset:       100,
+        callback:     function(box) {
+          console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
+        }
+      }
+    );
+    wow.init();
+    document.getElementById('moar').onclick = function() {
+      var section = document.createElement('section');
+      section.className = 'section--purple wow fadeInDown';
+      this.parentNode.insertBefore(section, this);
+    };
+  </script>
+
+
+
+    <script>
+
+    function toggleNav() {
+     navSize = document.getElementById("mySidenav").offsetWidth;
+     if (navSize > 0) {
+      return close();
+     }
+      return open();
+    }
+
+    function open() {
+        document.getElementById("mySidenav").style.width = "360px";
+}
+function close() {
+        document.getElementById("mySidenav").style.width = "0";
+}
+
+
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+    </script>
+
+    <script>
+
+       // Fancybox Config
+     $('[data-fancybox="location"]').fancybox({
+       buttons: [
+         "slideShow",
+         "thumbs",
+         "zoom",
+         "fullScreen",
+
+         "close"
+       ],
+       loop: false,
+       protect: true
+     });
+
+        </script>
+
+
+              <script>
+
+               // Fancybox Config
+             $('[data-fancybox="SitePlan"]').fancybox({
+               buttons: [
+                 "slideShow",
+                 "thumbs",
+                 "zoom",
+                 "fullScreen",
+
+                 "close"
+               ],
+               loop: false,
+               protect: true
+             });
+
+                </script>
+                <script>
+
+                 // Fancybox Config
+               $('[data-fancybox="HandoverMoments"]').fancybox({
+                 buttons: [
+                   "slideShow",
+                   "thumbs",
+                   "zoom",
+                   "fullScreen",
+
+                   "close"
+                 ],
+                 loop: false,
+                 protect: true
+               });
+
+                  </script>
+
+                <script>
+
+                 // Fancybox Config
+               $('[data-fancybox="Gallery"]').fancybox({
+                 buttons: [
+                   "slideShow",
+                   "thumbs",
+                   "zoom",
+                   "fullScreen",
+
+                   "close"
+                 ],
+                 loop: false,
+                 protect: true
+               });
+
+                  </script>
+
+
+
+
+                  <script>$('.projects').owlCarousel({
+                    nav: true,
+                     loop: true,
+                     autoplay: true,
+
+                     smartSpeed: 1000,
+                     autoplaySpeed: 2000,
+                     autoplayHoverPause: false,
+                     margin: 10,
+                     responsive: {
+                         100: {
+                             items: 1
+                         },
+                         767: {
+                             items: 1
+                         },
+                         1000: {
+                             items: 2
+                         },
+                         1200: {
+                             items: 3
+                         }
+                     }
+
+                 });</script>
+
+
+                 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+                  		<script src="js/waypoints.min.js"></script>
+                 		<script src="js/jquery.counterup.min.js"></script>
+                 <script>$(document).ready(function(){
+                    $('.counter').counterUp({
+                       delay: 10,        time: 1000    });});
+                     </script>
+
+
+</body>
+</html>
