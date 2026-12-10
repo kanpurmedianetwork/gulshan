@@ -68,7 +68,7 @@ interface StoredPortalState {
   membershipApplications: MembershipApplication[];
 }
 
-const STORAGE_KEY = 'gulshan_dynasty_portal_v3';
+const STORAGE_KEY = 'gulshan_dynasty_portal_v4';
 
 const DEFAULT_STATE: StoredPortalState = {
   notices: INITIAL_NOTICES,

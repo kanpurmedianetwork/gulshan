@@ -102,9 +102,11 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
                         className="flex items-center justify-between rounded-xl border border-black/[0.05] bg-[#FAF9F7] px-3.5 py-3"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
-                            {nom.initials}
-                          </div>
+                          <img
+                            src={nom.photo}
+                            alt={nom.name}
+                            className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-1 ring-black/10"
+                          />
                           <div>
                             <p className="font-serif text-sm font-medium text-[#171615]">
                               {nom.name}
@@ -160,9 +162,11 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
                 className="flex items-center justify-between rounded-2xl border border-black/[0.07] bg-white px-5 py-4"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
-                    {mc.initials}
-                  </div>
+                  <img
+                    src={mc.photo}
+                    alt={mc.name}
+                    className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-1 ring-black/10"
+                  />
                   <div>
                     <p className="font-serif text-base text-[#171615]">{mc.name}</p>
                     <p className="text-xs text-[#7A746E]">

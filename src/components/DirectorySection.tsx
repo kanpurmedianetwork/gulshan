@@ -115,17 +115,35 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
               key={res.id}
               className="flex flex-col justify-between rounded-2xl border border-black/[0.07] bg-white p-5"
             >
-              <div>
-                <div className="flex items-center justify-between text-[11px] text-[#7A746E]">
-                  <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.18em] text-[#C86D62]">
-                    <Building2 className="h-3 w-3" />
-                    {res.unitNumber}
-                  </span>
-                  <span>
-                    {res.tower} · Fl {res.floor}
-                  </span>
+              <div className="flex items-center gap-3.5">
+                {res.photo ? (
+                  <img
+                    src={res.photo}
+                    alt={res.name}
+                    className="h-12 w-12 shrink-0 rounded-full object-cover object-top ring-1 ring-black/10"
+                  />
+                ) : (
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
+                    {res.name
+                      .split(/\s+/)
+                      .map((p) => p[0])
+                      .join('')
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between text-[11px] text-[#7A746E]">
+                    <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.18em] text-[#C86D62]">
+                      <Building2 className="h-3 w-3" />
+                      {res.unitNumber}
+                    </span>
+                    <span>
+                      {res.tower} · Fl {res.floor}
+                    </span>
+                  </div>
+                  <h2 className="mt-1 truncate font-serif text-lg text-[#171615]">{res.name}</h2>
                 </div>
-                <h2 className="mt-2 font-serif text-lg text-[#171615]">{res.name}</h2>
               </div>
 
               <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.05] pt-3">

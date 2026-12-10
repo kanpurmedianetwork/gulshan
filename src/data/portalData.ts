@@ -44,6 +44,7 @@ export interface OfficeBearerCandidate {
   aptNo: string;
   tower: 'A' | 'B' | 'C';
   initials: string;
+  photo: string;
 }
 
 export interface ManagingCommitteeCandidate {
@@ -54,6 +55,7 @@ export interface ManagingCommitteeCandidate {
   aptNo: string;
   tower: 'A' | 'B' | 'C';
   initials: string;
+  photo: string;
 }
 
 export interface CouncilMinute {
@@ -71,6 +73,7 @@ export interface ResidentEntry {
   floor: number;
   unitNumber: string;
   gdwaRoles: string[];
+  photo?: string;
 }
 
 export interface CommunityCause {
@@ -128,6 +131,7 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     aptNo: 'C-3102',
     tower: 'C',
     initials: getInitials('Ajay Agrawal'),
+    photo: '/images/members/ob-p1.jpg',
   },
   {
     id: 'ob-p2',
@@ -137,6 +141,7 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     aptNo: 'C-2302',
     tower: 'C',
     initials: getInitials('Naveen Aggarwal'),
+    photo: '/images/members/ob-p2.jpg',
   },
   {
     id: 'ob-s1',
@@ -146,6 +151,7 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     aptNo: 'C-401',
     tower: 'C',
     initials: getInitials('Jitendr Goel'),
+    photo: '/images/members/ob-s1.jpg',
   },
   {
     id: 'ob-s2',
@@ -155,6 +161,7 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     aptNo: 'B-902',
     tower: 'B',
     initials: getInitials('Tripti Gupta'),
+    photo: '/images/members/ob-s2.jpg',
   },
   {
     id: 'ob-js1',
@@ -164,6 +171,7 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     aptNo: 'B-1702',
     tower: 'B',
     initials: getInitials('Naman Gupta'),
+    photo: '/images/members/ob-js1.jpg',
   },
   {
     id: 'ob-js2',
@@ -173,6 +181,7 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     aptNo: 'C-1402',
     tower: 'C',
     initials: getInitials('Mohit Chhajer'),
+    photo: '/images/members/ob-js2.jpg',
   },
 ];
 
@@ -204,6 +213,13 @@ const RAW_MC: [number, string, string, string][] = [
   [25, 'MC-25', 'Arunim Jain', 'A-1501'],
 ];
 
+const HIGHRES_PHOTO_BY_MC: Record<number, string> = {
+  2: '/images/members/ob-p1.jpg',
+  3: '/images/members/ob-js1.jpg',
+  4: '/images/members/ob-js2.jpg',
+  21: '/images/members/ob-s2.jpg',
+};
+
 export const MANAGING_COMMITTEE_CANDIDATES: ManagingCommitteeCandidate[] = RAW_MC.map(
   ([sNo, ballotNo, name, aptNo]) => ({
     id: `mc-${sNo}`,
@@ -213,6 +229,7 @@ export const MANAGING_COMMITTEE_CANDIDATES: ManagingCommitteeCandidate[] = RAW_M
     aptNo,
     tower: aptNo[0] as 'A' | 'B' | 'C',
     initials: getInitials(name),
+    photo: HIGHRES_PHOTO_BY_MC[sNo] ?? `/images/members/mc-${sNo}.jpg`,
   }),
 );
 
@@ -232,6 +249,7 @@ export const INITIAL_RESIDENTS: ResidentEntry[] = [
       floor: getFloorFromApt(aptNo),
       unitNumber: aptNo,
       gdwaRoles: roles,
+      photo: HIGHRES_PHOTO_BY_MC[sNo] ?? `/images/members/mc-${sNo}.jpg`,
     };
   }),
   {
@@ -241,6 +259,7 @@ export const INITIAL_RESIDENTS: ResidentEntry[] = [
     floor: 23,
     unitNumber: 'C-2302',
     gdwaRoles: ['President Nominee (P-2)'],
+    photo: '/images/members/ob-p2.jpg',
   },
   {
     id: 'res-ob-s1',
@@ -249,6 +268,7 @@ export const INITIAL_RESIDENTS: ResidentEntry[] = [
     floor: 4,
     unitNumber: 'C-401',
     gdwaRoles: ['Secretary Nominee (S-1)'],
+    photo: '/images/members/ob-s1.jpg',
   },
 ];
 
