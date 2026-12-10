@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Plus, Search, X } from 'lucide-react';
+import { Building2, Plus, Search, X } from 'lucide-react';
 import type { ResidentEntry } from '../data/portalData';
 
 interface DirectorySectionProps {
@@ -9,50 +9,39 @@ interface DirectorySectionProps {
 
 export function DirectorySection({ residents, onAddResident }: DirectorySectionProps) {
   const [search, setSearch] = useState('');
-  const [towerFilter, setTowerFilter] = useState<'All' | 'Tower 1' | 'Tower 2' | 'Tower 3'>('All');
+  const [towerFilter, setTowerFilter] = useState<'All' | 'Tower A' | 'Tower B' | 'Tower C'>('All');
   const [showAdd, setShowAdd] = useState(false);
 
-  const [familyName, setFamilyName] = useState('');
-  const [primaryResident, setPrimaryResident] = useState('');
-  const [tower, setTower] = useState<'Tower 1' | 'Tower 2' | 'Tower 3'>('Tower 1');
+  const [name, setName] = useState('');
+  const [tower, setTower] = useState<'Tower A' | 'Tower B' | 'Tower C'>('Tower A');
   const [floor, setFloor] = useState('14');
   const [unitNumber, setUnitNumber] = useState('');
-  const [intercom, setIntercom] = useState('');
-  const [occupation, setOccupation] = useState('');
+  const [roleNote, setRoleNote] = useState('');
 
   const q = search.trim().toLowerCase();
   const filtered = residents.filter((r) => {
     if (towerFilter !== 'All' && r.tower !== towerFilter) return false;
     if (!q) return true;
     return (
-      r.familyName.toLowerCase().includes(q) ||
-      r.primaryResident.toLowerCase().includes(q) ||
+      r.name.toLowerCase().includes(q) ||
       r.unitNumber.toLowerCase().includes(q) ||
-      r.clubs.some((c) => c.toLowerCase().includes(q))
+      r.gdwaRoles.some((role) => role.toLowerCase().includes(q))
     );
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!familyName.trim() || !primaryResident.trim() || !unitNumber.trim()) return;
+    if (!name.trim() || !unitNumber.trim()) return;
     onAddResident({
-      familyName: familyName.trim(),
-      primaryResident: primaryResident.trim(),
+      name: name.trim(),
       tower,
       floor: Math.min(34, Math.max(1, Number(floor) || 1)),
       unitNumber: unitNumber.trim().toUpperCase(),
-      unitType: '4 BHK Residence',
-      intercom: intercom.trim() || '1000',
-      occupation: occupation.trim() || 'Resident',
-      clubs: ['Dynasty Community'],
-      badges: ['Verified'],
-      since: '2026',
+      gdwaRoles: roleNote.trim() ? [roleNote.trim()] : ['Resident Member'],
     });
-    setFamilyName('');
-    setPrimaryResident('');
+    setName('');
     setUnitNumber('');
-    setIntercom('');
-    setOccupation('');
+    setRoleNote('');
     setShowAdd(false);
   };
 
@@ -69,7 +58,7 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-end">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#FB9186]">
-              Towers 1 – 3 · 34 Floors
+              Towers A · B · C — 34 Floors
             </p>
             <h1 className="mt-2 font-serif text-3xl font-normal uppercase tracking-[0.14em] sm:text-4xl">
               Resident Directory
@@ -80,7 +69,7 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
             className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white backdrop-blur-md transition hover:bg-white hover:text-[#0E0D0C]"
           >
             <Plus className="h-3.5 w-3.5" />
-            Add Household
+            Add Resident
           </button>
         </div>
       </section>
@@ -89,7 +78,7 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
         {/* Filter + Search */}
         <div className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-5 sm:flex-row sm:items-center">
           <div className="flex flex-wrap gap-2">
-            {(['All', 'Tower 1', 'Tower 2', 'Tower 3'] as const).map((tw) => (
+            {(['All', 'Tower A', 'Tower B', 'Tower C'] as const).map((tw) => (
               <button
                 key={tw}
                 onClick={() => setTowerFilter(tw)}
@@ -99,7 +88,11 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
                     : 'text-[#57534E] hover:bg-black/[0.05]'
                 }`}
               >
-                {tw}
+                {tw} (
+                {tw === 'All'
+                  ? residents.length
+                  : residents.filter((r) => r.tower === tw).length}
+                )
               </button>
             ))}
           </div>
@@ -109,47 +102,50 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, unit, club..."
+              placeholder="Search name, apt (e.g. B-902)..."
               className="w-full rounded-full border border-black/[0.08] bg-white py-1.5 pl-8 pr-4 text-xs focus:border-black/25 focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Minimal Cards */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Minimal Verified Resident Cards */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((res) => (
             <div
               key={res.id}
-              className="flex flex-col justify-between rounded-2xl border border-black/[0.07] bg-white p-6"
+              className="flex flex-col justify-between rounded-2xl border border-black/[0.07] bg-white p-5"
             >
               <div>
                 <div className="flex items-center justify-between text-[11px] text-[#7A746E]">
-                  <span className="font-semibold uppercase tracking-[0.18em] text-[#C86D62]">
+                  <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.18em] text-[#C86D62]">
+                    <Building2 className="h-3 w-3" />
                     {res.unitNumber}
                   </span>
                   <span>
                     {res.tower} · Fl {res.floor}
                   </span>
                 </div>
-                <h2 className="mt-2 font-serif text-lg text-[#171615]">{res.familyName}</h2>
-                <p className="text-xs text-[#57534E]">{res.primaryResident}</p>
-                <p className="mt-1 text-[11px] text-[#8A847D]">{res.occupation}</p>
+                <h2 className="mt-2 font-serif text-lg text-[#171615]">{res.name}</h2>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-black/[0.05] pt-3.5 text-xs">
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#171615]">
-                  <Phone className="h-3 w-3 text-[#C86D62]" />
-                  Ext. {res.intercom}
-                </span>
-                <span className="text-[11px] text-[#7A746E]">{res.clubs[0]}</span>
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.05] pt-3">
+                {res.gdwaRoles.map((role) => (
+                  <span
+                    key={role}
+                    className="rounded-full bg-[#FAF8F5] px-2.5 py-0.5 text-[10px] font-medium text-[#57534E] ring-1 ring-black/[0.06]"
+                  >
+                    {role}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
         </div>
 
         <p className="text-[11px] text-[#8A847D]">
-          Sample resident entries shown for demonstration across Towers 1–3; profiles added here
-          save locally in your browser.
+          Directory records compiled from Gulshan Dynasty Welfare Association (Reg.
+          GBN/07120/2025-2026) election ballot rosters dated 3rd May 2026. Additional profiles added
+          here save locally in your browser.
         </p>
       </div>
 
@@ -158,7 +154,7 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
           <div className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-serif text-lg uppercase tracking-wider text-[#171615]">
-                Add Household
+                Add Resident
               </h3>
               <button onClick={() => setShowAdd(false)} className="text-[#7A746E]">
                 <X className="h-4 w-4" />
@@ -167,16 +163,9 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
             <form onSubmit={handleSubmit} className="space-y-3">
               <input
                 required
-                value={familyName}
-                onChange={(e) => setFamilyName(e.target.value)}
-                placeholder="Family Title *"
-                className="w-full rounded-xl border border-black/10 px-3.5 py-2 text-sm focus:outline-none"
-              />
-              <input
-                required
-                value={primaryResident}
-                onChange={(e) => setPrimaryResident(e.target.value)}
-                placeholder="Resident Names *"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Resident Name *"
                 className="w-full rounded-xl border border-black/10 px-3.5 py-2 text-sm focus:outline-none"
               />
               <div className="grid grid-cols-3 gap-2">
@@ -185,9 +174,9 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
                   onChange={(e) => setTower(e.target.value as typeof tower)}
                   className="rounded-xl border border-black/10 px-2.5 py-2 text-xs focus:outline-none"
                 >
-                  <option value="Tower 1">Tower 1</option>
-                  <option value="Tower 2">Tower 2</option>
-                  <option value="Tower 3">Tower 3</option>
+                  <option value="Tower A">Tower A</option>
+                  <option value="Tower B">Tower B</option>
+                  <option value="Tower C">Tower C</option>
                 </select>
                 <input
                   type="number"
@@ -202,29 +191,21 @@ export function DirectorySection({ residents, onAddResident }: DirectorySectionP
                   required
                   value={unitNumber}
                   onChange={(e) => setUnitNumber(e.target.value)}
-                  placeholder="Unit *"
+                  placeholder="Apt (A-1201) *"
                   className="rounded-xl border border-black/10 px-3 py-2 text-xs focus:outline-none"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  value={intercom}
-                  onChange={(e) => setIntercom(e.target.value)}
-                  placeholder="Intercom"
-                  className="rounded-xl border border-black/10 px-3.5 py-2 text-xs focus:outline-none"
-                />
-                <input
-                  value={occupation}
-                  onChange={(e) => setOccupation(e.target.value)}
-                  placeholder="Profession"
-                  className="rounded-xl border border-black/10 px-3.5 py-2 text-xs focus:outline-none"
-                />
-              </div>
+              <input
+                value={roleNote}
+                onChange={(e) => setRoleNote(e.target.value)}
+                placeholder="Committee / Club Tag (optional)"
+                className="w-full rounded-xl border border-black/10 px-3.5 py-2 text-xs focus:outline-none"
+              />
               <button
                 type="submit"
                 className="w-full rounded-full bg-[#0E0D0C] py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white"
               >
-                Save Profile
+                Save Resident
               </button>
             </form>
           </div>

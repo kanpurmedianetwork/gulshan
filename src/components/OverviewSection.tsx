@@ -220,7 +220,7 @@ export function OverviewSection({
               </div>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7A746E]">
-                  Governance
+                  GDWA · Reg. GBN/07120/2025-2026
                 </p>
                 <h3 className="mt-2 font-serif text-lg leading-snug text-[#171615]">
                   Council of Dynasty
@@ -228,7 +228,7 @@ export function OverviewSection({
               </div>
             </div>
             <p className="mt-6 text-xs text-[#7A746E]">
-              {councilCount} Office Bearers · 3 Towers
+              {councilCount} Ballot Nominees · Towers A, B & C
             </p>
           </button>
 
@@ -257,7 +257,7 @@ export function OverviewSection({
                   <Users className="h-3.5 w-3.5" />
                   Resident Directory
                 </p>
-                <p className="mt-1 font-serif text-sm">{residentCount} Households · Intercoms</p>
+                <p className="mt-1 font-serif text-sm">{residentCount} Listed · Towers A, B & C</p>
               </div>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FB9186]" />
             </button>

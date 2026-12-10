@@ -7,7 +7,7 @@ import { EventsNoticesSection } from './components/EventsNoticesSection';
 import { Footer } from './components/Footer';
 import { Navbar, type PortalTab } from './components/Navbar';
 import { OverviewSection } from './components/OverviewSection';
-import { COUNCIL_MEMBERS } from './data/portalData';
+import { MANAGING_COMMITTEE_CANDIDATES, OFFICE_BEARER_CANDIDATES } from './data/portalData';
 import { usePortalState } from './hooks/usePortalState';
 
 export function App() {
@@ -33,7 +33,7 @@ export function App() {
             events={portal.events}
             causes={portal.causes}
             residentCount={portal.residents.length}
-            councilCount={COUNCIL_MEMBERS.length}
+            councilCount={OFFICE_BEARER_CANDIDATES.length + MANAGING_COMMITTEE_CANDIDATES.length}
             onSelectTab={setActiveTab}
           />
         )}

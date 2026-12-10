@@ -19,7 +19,9 @@ export function Footer({ onSelectTab }: FooterProps) {
           <div className="space-y-4 md:col-span-5">
             <img src="/images/logo.webp" alt="Gulshan Dynasty" className="h-9 object-contain" />
             <p className="max-w-sm text-xs leading-relaxed text-white/60">
-              {ESTATE_IDENTITY.contact.siteOffice}
+              {ESTATE_IDENTITY.contact.associationName} · Reg. {ESTATE_IDENTITY.contact.registrationNo}
+              <br />
+              {ESTATE_IDENTITY.contact.registeredOffice}
             </p>
             <div className="flex flex-wrap gap-5 text-xs text-white/75">
               <a href={`tel:${ESTATE_IDENTITY.contact.phone}`} className="hover:text-[#FB9186]">

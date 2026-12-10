@@ -36,19 +36,24 @@ export interface ResidentEvent {
   image: string;
 }
 
-export interface CouncilMember {
+export interface OfficeBearerCandidate {
   id: string;
+  ballotNo: string;
+  post: 'President' | 'Secretary' | 'Joint Secretary';
   name: string;
-  role: string;
-  committee: string;
-  towerUnit: string;
-  term: string;
-  officeHours: string;
-  intercom: string;
-  email: string;
-  mandate: string;
+  aptNo: string;
+  tower: 'A' | 'B' | 'C';
   initials: string;
-  isCoreExecutive: boolean;
+}
+
+export interface ManagingCommitteeCandidate {
+  id: string;
+  sNo: number;
+  ballotNo: string;
+  name: string;
+  aptNo: string;
+  tower: 'A' | 'B' | 'C';
+  initials: string;
 }
 
 export interface CouncilMinute {
@@ -61,18 +66,11 @@ export interface CouncilMinute {
 
 export interface ResidentEntry {
   id: string;
-  familyName: string;
-  primaryResident: string;
-  tower: 'Tower 1' | 'Tower 2' | 'Tower 3';
+  name: string;
+  tower: 'Tower A' | 'Tower B' | 'Tower C';
   floor: number;
   unitNumber: string;
-  unitType: '4 BHK Residence' | 'Sky Duplex';
-  intercom: string;
-  occupation: string;
-  clubs: string[];
-  badges: string[];
-  since: string;
-  emergencyBloodGroup?: string;
+  gdwaRoles: string[];
 }
 
 export interface CommunityCause {
@@ -92,78 +90,255 @@ export interface CommunityCause {
   image: string;
 }
 
+export const GDWA_METADATA = {
+  associationName: 'Gulshan Dynasty Welfare Association',
+  registrationNo: 'GBN/07120/2025-2026 dated 23.12.2025',
+  registeredOffice:
+    'A-2402, Gulshan Dynasty, Sector 144, Noida, Distt. Gautam Budh Nagar UP 201304',
+  electionDate: '3rd May 2026',
+};
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function getFloorFromApt(apt: string): number {
+  const num = apt.replace(/^[A-C]-/, '');
+  if (num.length <= 3) return Number(num[0]) || 1;
+  return Number(num.slice(0, 2)) || 1;
+}
+
+export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
+  {
+    id: 'ob-p1',
+    ballotNo: 'P-1',
+    post: 'President',
+    name: 'Ajay Agrawal',
+    aptNo: 'C-3102',
+    tower: 'C',
+    initials: getInitials('Ajay Agrawal'),
+  },
+  {
+    id: 'ob-p2',
+    ballotNo: 'P-2',
+    post: 'President',
+    name: 'Naveen Aggarwal',
+    aptNo: 'C-2302',
+    tower: 'C',
+    initials: getInitials('Naveen Aggarwal'),
+  },
+  {
+    id: 'ob-s1',
+    ballotNo: 'S-1',
+    post: 'Secretary',
+    name: 'Jitendr Goel',
+    aptNo: 'C-401',
+    tower: 'C',
+    initials: getInitials('Jitendr Goel'),
+  },
+  {
+    id: 'ob-s2',
+    ballotNo: 'S-2',
+    post: 'Secretary',
+    name: 'Tripti Gupta',
+    aptNo: 'B-902',
+    tower: 'B',
+    initials: getInitials('Tripti Gupta'),
+  },
+  {
+    id: 'ob-js1',
+    ballotNo: 'JS-1',
+    post: 'Joint Secretary',
+    name: 'Naman Gupta',
+    aptNo: 'B-1702',
+    tower: 'B',
+    initials: getInitials('Naman Gupta'),
+  },
+  {
+    id: 'ob-js2',
+    ballotNo: 'JS-2',
+    post: 'Joint Secretary',
+    name: 'Mohit Chhajer',
+    aptNo: 'C-1402',
+    tower: 'C',
+    initials: getInitials('Mohit Chhajer'),
+  },
+];
+
+const RAW_MC: [number, string, string, string][] = [
+  [1, 'MC-1', 'Amit Bhandari', 'B-501'],
+  [2, 'MC-2', 'Ajay Aggarwal', 'C-3102'],
+  [3, 'MC-3', 'Naman Gupta', 'B-1702'],
+  [4, 'MC-4', 'Mohit Chhajer', 'C-1402'],
+  [5, 'MC-5', 'Sumit Tayal', 'C-202'],
+  [6, 'MC-6', 'Rajiv Chopra', 'C-1601'],
+  [7, 'MC-7', 'Mukesh Singhlaa', 'B-801'],
+  [8, 'MC-8', 'Ravindra Jain', 'A-1101'],
+  [9, 'MC-9', 'Bhanu Binani', 'A-3001'],
+  [10, 'MC-10', 'Ashish Saini', 'B-802'],
+  [11, 'MC-11', 'Moht Kalra', 'B-2802'],
+  [12, 'MC-12', 'Vibhor Gupta', 'B-702'],
+  [13, 'MC-13', 'Deepak Sapra', 'C-301'],
+  [14, 'MC-14', 'Anu Nagpal', 'B-1402'],
+  [15, 'MC-15', 'Rajneesh Mathur', 'C-2001'],
+  [16, 'MC-16', 'Ayush Goel', 'A-701'],
+  [17, 'MC-17', 'Manoj Bansal', 'A-2402'],
+  [18, 'MC-18', 'Rajesh K Mishra', 'A-801'],
+  [19, 'MC-19', 'Rajesh Gupta', 'B-2901'],
+  [20, 'MC-20', 'Meenal Kumar', 'A-2502'],
+  [21, 'MC-21', 'Tripti Gupta', 'B-902'],
+  [22, 'MC-22', 'Manvi Dhingra', 'B-1801'],
+  [23, 'MC-23', 'Rachna Sharma', 'B-501'],
+  [24, 'MC-24', 'Megha Mathur', 'A-3102'],
+  [25, 'MC-25', 'Arunim Jain', 'A-1501'],
+];
+
+export const MANAGING_COMMITTEE_CANDIDATES: ManagingCommitteeCandidate[] = RAW_MC.map(
+  ([sNo, ballotNo, name, aptNo]) => ({
+    id: `mc-${sNo}`,
+    sNo,
+    ballotNo,
+    name,
+    aptNo,
+    tower: aptNo[0] as 'A' | 'B' | 'C',
+    initials: getInitials(name),
+  }),
+);
+
+// Verified residents compiled from GDWA Office Bearer & Managing Committee Election Ballot Papers (3rd May 2026)
+export const INITIAL_RESIDENTS: ResidentEntry[] = [
+  ...RAW_MC.map(([sNo, ballotNo, name, aptNo]) => {
+    const roles = [`Managing Committee (${ballotNo})`];
+    if (aptNo === 'C-3102') roles.unshift('President Nominee (P-1)');
+    if (aptNo === 'B-902') roles.unshift('Secretary Nominee (S-2)');
+    if (aptNo === 'B-1702') roles.unshift('Joint Secretary Nominee (JS-1)');
+    if (aptNo === 'C-1402') roles.unshift('Joint Secretary Nominee (JS-2)');
+    if (aptNo === 'A-2402') roles.push('GDWA Registered Office');
+    return {
+      id: `res-mc-${sNo}`,
+      name,
+      tower: `Tower ${aptNo[0]}` as 'Tower A' | 'Tower B' | 'Tower C',
+      floor: getFloorFromApt(aptNo),
+      unitNumber: aptNo,
+      gdwaRoles: roles,
+    };
+  }),
+  {
+    id: 'res-ob-p2',
+    name: 'Naveen Aggarwal',
+    tower: 'Tower C',
+    floor: 23,
+    unitNumber: 'C-2302',
+    gdwaRoles: ['President Nominee (P-2)'],
+  },
+  {
+    id: 'res-ob-s1',
+    name: 'Jitendr Goel',
+    tower: 'Tower C',
+    floor: 4,
+    unitNumber: 'C-401',
+    gdwaRoles: ['Secretary Nominee (S-1)'],
+  },
+];
+
+export const COUNCIL_MINUTES: CouncilMinute[] = [
+  {
+    id: 'min-1',
+    meetingTitle: 'GDWA Society Registration & Election Notification',
+    date: '2026-05-03',
+    quorum: 'Office Bearers (6) & Managing Committee Candidates (25)',
+    resolutions: [
+      'Recorded society registration No. GBN/07120/2025-2026 dated 23.12.2025 with registered office at A-2402, Gulshan Dynasty.',
+      'Conducted Managing Committee (MC-1 to MC-25) & Office Bearer elections (President, Secretary, Joint Secretary) across Towers A, B, and C.',
+    ],
+  },
+  {
+    id: 'min-2',
+    meetingTitle: 'IGBC Platinum Estate Operations & Winter Calendar',
+    date: '2026-11-29',
+    quorum: 'GDWA Managing Committee · Towers A, B & C',
+    resolutions: [
+      'Scheduled annual IGBC Platinum solar, rainwater harvesting, and greywater compliance checks.',
+      'Approved heated Main Swimming Pool & Open Air Theatre winter community screenings.',
+    ],
+  },
+];
+
 export const INITIAL_NOTICES: NoticeItem[] = [
   {
     id: 'not-1',
+    title: 'GDWA Registration & Managing Committee Governance Update',
+    category: 'Circular',
+    priority: 'Important',
+    date: '2026-12-10',
+    issuedBy: 'Gulshan Dynasty Welfare Association (Reg. GBN/07120/2025-2026)',
+    referenceNo: 'GDWA/2026-114',
+    pinned: true,
+    acknowledgedCount: 142,
+    summary:
+      'Official resident portal roster updated with GDWA election records (3rd May 2026) across Towers A, B, and C.',
+    details:
+      'Registered office at A-2402, Gulshan Dynasty, Sector 144, Noida, Distt. Gautam Budh Nagar UP 201304. All 25 Managing Committee nominees and Office Bearer nominations are archived in the Council section.',
+  },
+  {
+    id: 'not-2',
     title: 'Annual IGBC Platinum Sustainability & Solar Micro-Grid Audit',
     category: 'Sustainability',
     priority: 'Important',
     date: '2026-12-12',
-    issuedBy: 'Council of Dynasty · Sustainability Desk',
-    referenceNo: 'GD/RWA/2026-114',
+    issuedBy: 'GDWA Sustainability & Facility Desk',
+    referenceNo: 'GDWA/IGBC/2026-089',
     pinned: true,
-    acknowledgedCount: 142,
+    acknowledgedCount: 164,
     summary:
-      'External IGBC Platinum verification inspection across Towers 1–3, rainwater harvesting pits, and STP recycling lines.',
+      'External IGBC Platinum verification inspection across Towers A, B, C, rainwater harvesting pits, and STP recycling lines.',
     details:
-      'Inspectors will verify rooftop solar output, greywater treatment metrics, and organic waste composter logs between 10:00 AM and 4:00 PM. Residents are requested to continue wet/dry/e-waste 3-bin segregation at service lobbies.',
-  },
-  {
-    id: 'not-2',
-    title: '7-Tier Security Upgrade: Digital Guest QR Pass & Service Entry Protocol',
-    category: 'Security',
-    priority: 'Urgent',
-    date: '2026-12-10',
-    issuedBy: 'Estate Security & Facility Office',
-    referenceNo: 'GD/SEC/2026-089',
-    pinned: true,
-    acknowledgedCount: 176,
-    summary:
-      'All delivery partners and domestic staff must route through the dedicated contactless service entry and verify via Gate Complex QR.',
-    details:
-      'In line with Gulshan Dynasty contactless service corridor standards, main arrival courts (Zone 2) remain exclusive to residents and pre-approved visitors. Please generate guest QR codes before 9:00 PM for late-evening arrivals.',
+      'Inspectors will verify rooftop solar output, greywater treatment metrics, and organic waste composter logs between 10:00 AM and 4:00 PM. Residents are requested to maintain 3-bin segregation at service lobbies.',
   },
   {
     id: 'not-3',
+    title: '7-Tier Security: Digital Guest QR Pass & Contactless Service Entry',
+    category: 'Security',
+    priority: 'Urgent',
+    date: '2026-12-11',
+    issuedBy: 'Estate Security & Facility Office',
+    referenceNo: 'GDWA/SEC/2026-076',
+    pinned: true,
+    acknowledgedCount: 176,
+    summary:
+      'All delivery partners and service staff must route through the dedicated service entry via Gate Complex QR verification.',
+    details:
+      'Main Arrival Court (Zone 2) remains exclusive to residents and pre-approved guests. Please generate visitor QR codes before 9:00 PM for late-evening arrivals.',
+  },
+  {
+    id: 'not-4',
     title: 'Winter Heated Pool & Kids’ Pool Timings + Maintenance Window',
     category: 'Maintenance',
     priority: 'General',
     date: '2026-12-15',
     issuedBy: 'Clubhouse Operations',
-    referenceNo: 'GD/CLB/2026-052',
+    referenceNo: 'GDWA/CLB/2026-052',
     acknowledgedCount: 98,
     summary:
-      'Pool Deck (Zone 32) filtration backwash scheduled every Tuesday 11:00 AM–2:00 PM; morning lap hours extended from 6:30 AM.',
+      'Pool Deck (Zone 32) filtration backwash scheduled every Tuesday 11:00 AM–2:00 PM; morning lap hours open at 6:30 AM.',
     details:
-      'Main Swimming Pool (Zone 33) and Kids’ Pool (Zone 35) thermal balancing is active for December mornings. Open Showers (Zone 37) have warm water enabled.',
-  },
-  {
-    id: 'not-4',
-    title: 'Golf Cart Shuttle Winter Schedule & Basement EV Charging Etiquette',
-    category: 'Circular',
-    priority: 'Important',
-    date: '2026-12-18',
-    issuedBy: 'Council of Dynasty · Mobility Desk',
-    referenceNo: 'GD/RWA/2026-118',
-    acknowledgedCount: 119,
-    summary:
-      'Electric golf carts operate every 12 minutes along Route Zone 7 connecting Gate Complex, Commercial Plaza, and all 3 Tower foyers.',
-    details:
-      'Residents using Basement B1/B2 EV bays are kindly requested to release charging bays within 30 minutes of full charge so neighbouring households can charge seamlessly.',
+      'Main Swimming Pool (Zone 33) and Kids’ Pool (Zone 35) thermal balancing is active for December mornings.',
   },
   {
     id: 'not-5',
-    title: 'Fresh Hydroponic Greens Distribution — Winter Harvest #08',
+    title: 'Golf Cart Shuttle Schedule & EV Charging Bay Etiquette',
     category: 'Community',
     priority: 'General',
-    date: '2026-12-13',
-    issuedBy: 'Dynasty Kitchen Garden Collective',
-    referenceNo: 'GD/COM/2026-034',
-    acknowledgedCount: 84,
+    date: '2026-12-18',
+    issuedBy: 'GDWA Mobility Desk',
+    referenceNo: 'GDWA/MOB/2026-034',
+    acknowledgedCount: 89,
     summary:
-      'Complimentary pesticide-free basil, lettuce, and baby spinach baskets available at Club Entrance Plaza (Zone 29) from 8:30 AM.',
+      'Electric golf carts operate every 12 minutes along Route Zone 7 connecting Gate Complex, Commercial Plaza, and Towers A, B & C.',
     details:
-      'Bring your reusable cloth tote to the Club Entrance Plaza. Surplus harvest is shared with our Senior Citizens’ Park morning circle and estate staff.',
+      'Residents using basement EV bays are requested to release charging points within 30 minutes of full charge.',
   },
 ];
 
@@ -176,46 +351,46 @@ export const INITIAL_EVENTS: ResidentEvent[] = [
     venue: 'Meditation Garden',
     sitePlanZone: 'Zone 26 · Flanking Water Features',
     category: 'Wellness',
-    host: 'Dr. Kavita Malhotra (Wellness Chair)',
+    host: 'GDWA Wellness Circle',
     capacity: 45,
     attendees: 34,
     description:
-      'Guided breathwork and Tibetan singing-bowl meditation amidst the aromatic herbs and tranquil water channels of the Meditation Garden.',
+      'Guided breathwork and mindfulness session amidst the aromatic herbs and tranquil water channels of the Meditation Garden.',
     image: '/images/gulshan-dynasty-gallery-1.webp',
   },
   {
     id: 'evt-2',
-    title: 'Dynasty Winter Premier Cricket Nets & Tennis Mixer',
+    title: 'Dynasty Winter Cricket Nets & Tennis Mixer (Towers A · B · C)',
     date: '2026-12-19',
     time: '04:00 PM – 07:00 PM',
     venue: 'Cricket Net Practice & Tennis Courts',
     sitePlanZone: 'Zones 18 & 19 · Tensile Canopy Tiers',
     category: 'Sports',
-    host: 'Vikramaditya & Tower Sports Captains',
+    host: 'GDWA Sports Committee',
     capacity: 60,
     attendees: 47,
     description:
-      'Friendly inter-tower 8-over net challenges and mixed doubles at Tennis Courts (2 Nos.) with hot masala chai served under the tensile canopies.',
+      'Friendly inter-tower matches across Towers A, B, and C at the Cricket Net Practice pitch and Tennis Courts (2 Nos.).',
     image: '/images/gulshan-dynasty-gallery-2.webp',
   },
   {
     id: 'evt-3',
-    title: 'Starlight Cinema Night: Classic Family Screening',
+    title: 'Starlight Cinema Night: Family Screening',
     date: '2026-12-20',
     time: '06:30 PM – 09:30 PM',
     venue: 'Open Air Theatre & Central Lawn',
     sitePlanZone: 'Zones 13 & 14',
     category: 'Culture',
-    host: 'Council Cultural Committee',
+    host: 'GDWA Cultural Committee',
     capacity: 140,
     attendees: 108,
     description:
-      'Blankets, acoustic lounge seating, artisanal popcorn from the Commercial Plaza café, and an outdoor movie under the Sector 144 sky.',
+      'Outdoor evening screening at the Open Air Theatre under the Sector 144 sky.',
     image: '/images/gulshan-dynasty-gallery-4.webp',
   },
   {
     id: 'evt-4',
-    title: 'Paws & Play Winter Social + Vet Wellness Camp',
+    title: 'Paws & Play Winter Social at Pet Garden',
     date: '2026-12-22',
     time: '09:30 AM – 11:30 AM',
     venue: 'Pet Garden (Pet Stead)',
@@ -225,22 +400,22 @@ export const INITIAL_EVENTS: ResidentEvent[] = [
     capacity: 40,
     attendees: 29,
     description:
-      'Complimentary winter coat checkup by a visiting Noida veterinarian, obedience games, and pet nutrition Q&A.',
+      'Community pet meetup, wellness checkup, and agility play in our dedicated Pet Garden.',
     image: '/images/gulshan-dynasty-gallery-5.webp',
   },
   {
     id: 'evt-5',
-    title: 'Year-End Dynasty Gala & Acoustic Symphony',
+    title: 'Year-End Dynasty Gala & Acoustic Evening',
     date: '2026-12-27',
     time: '07:30 PM – 11:00 PM',
     venue: 'Banquet Hall & Banquet Lawn',
     sitePlanZone: 'Zone 38 · Lotus Pond Promenade',
     category: 'Culture',
-    host: 'Council of Dynasty',
+    host: 'Gulshan Dynasty Welfare Association',
     capacity: 220,
     attendees: 164,
     description:
-      'Annual black-tie & festive community dinner celebrating our first year post-handover, featuring live Sufi acoustic sets and children’s showcase.',
+      'Annual year-end gathering for all 198 apartments and 6 duplexes at the Banquet Hall & Lawn.',
     image: '/images/banner-2.webp',
   },
   {
@@ -255,279 +430,8 @@ export const INITIAL_EVENTS: ResidentEvent[] = [
     capacity: 35,
     attendees: 22,
     description:
-      'Hands-on session for residents on vertical herb towers, winter balcony blooms, and reducing household landfill output.',
+      'Hands-on session on vertical herb gardens and reducing household landfill waste.',
     image: '/images/overview.webp',
-  },
-];
-
-export const COUNCIL_MEMBERS: CouncilMember[] = [
-  {
-    id: 'c-1',
-    name: 'Rajeshwar Singhania',
-    role: 'President · Council of Dynasty',
-    committee: 'Executive Governance & RERA/Builder Liaison',
-    towerUnit: 'Tower 1 · Duplex 3301',
-    term: '2026 – 2028 Term',
-    officeHours: 'Sat 11:00 AM – 1:00 PM (Club Boardroom)',
-    intercom: 'Ext. 1001',
-    email: 'president@dynastycouncil.in',
-    mandate:
-      'Leads overall resident governance, vendor SLAs, and ensures seamless upkeep of all 5.8-acre common estates.',
-    initials: 'RS',
-    isCoreExecutive: true,
-  },
-  {
-    id: 'c-2',
-    name: 'Meenakshi Oberoi',
-    role: 'Vice President',
-    committee: 'IGBC Platinum Sustainability & Horticulture',
-    towerUnit: 'Tower 2 · 1802',
-    term: '2026 – 2028 Term',
-    officeHours: 'Wed 5:00 PM – 6:30 PM',
-    intercom: 'Ext. 2002',
-    email: 'vp@dynastycouncil.in',
-    mandate:
-      'Champions zero-waste compliance, rainwater harvesting audits, Lotus Pond ecology, and native boundary plantation.',
-    initials: 'MO',
-    isCoreExecutive: true,
-  },
-  {
-    id: 'c-3',
-    name: 'Arvind Krishnamurthy',
-    role: 'General Secretary',
-    committee: 'Notices, Bylaws & Resident Communications',
-    towerUnit: 'Tower 3 · 2401',
-    term: '2026 – 2028 Term',
-    officeHours: 'Tue & Fri 6:00 PM – 7:30 PM',
-    intercom: 'Ext. 3001',
-    email: 'secretary@dynastycouncil.in',
-    mandate:
-      'Manages official circulars, AGM agendas, digital portal records, and resident onboarding welcome kits.',
-    initials: 'AK',
-    isCoreExecutive: true,
-  },
-  {
-    id: 'c-4',
-    name: 'CA Siddharth Bansal',
-    role: 'Honorary Treasurer',
-    committee: 'CAM Budget, Reserve Corpus & Audits',
-    towerUnit: 'Tower 1 · 1202',
-    term: '2026 – 2028 Term',
-    officeHours: 'Sat 4:00 PM – 5:30 PM',
-    intercom: 'Ext. 1122',
-    email: 'treasury@dynastycouncil.in',
-    mandate:
-      'Publishes monthly CAM transparency statements, vendor procurement tenders, and sinking fund allocations.',
-    initials: 'SB',
-    isCoreExecutive: true,
-  },
-  {
-    id: 'c-5',
-    name: 'Col. Harpreet Gill (Retd.)',
-    role: 'Security & Mobility Chair',
-    committee: '7-Tier Security & Golf Cart Operations',
-    towerUnit: 'Tower 2 · 0901',
-    term: '2026 – 2028 Term',
-    officeHours: 'Mon & Thu 10:00 AM – 11:30 AM',
-    intercom: 'Ext. 2091',
-    email: 'security@dynastycouncil.in',
-    mandate:
-      'Oversees Gate Complex access, contactless service entries, CCTV grids, EV bay safety, and internal golf cart fleet.',
-    initials: 'HG',
-    isCoreExecutive: false,
-  },
-  {
-    id: 'c-6',
-    name: 'Dr. Kavita Malhotra',
-    role: 'Wellness & Clubhouse Chair',
-    committee: 'Pools, Meditation Garden & Senior Care',
-    towerUnit: 'Tower 3 · 1502',
-    term: '2026 – 2028 Term',
-    officeHours: 'Sun 10:00 AM – 11:30 AM',
-    intercom: 'Ext. 3152',
-    email: 'wellness@dynastycouncil.in',
-    mandate:
-      'Curates yoga/sound-bath sessions, senior citizen park programs, spa/gym standards, and Banquet Hall bookings.',
-    initials: 'KM',
-    isCoreExecutive: false,
-  },
-  {
-    id: 'c-7',
-    name: 'Ananya & Kabir Kapoor',
-    role: 'Youth, Sports & Pet Stead Leads',
-    committee: 'Sports Courts, Skate Park & Pet Garden',
-    towerUnit: 'Tower 1 · 2101',
-    term: '2026 – 2028 Term',
-    officeHours: 'Sat 5:00 PM – 6:30 PM',
-    intercom: 'Ext. 1211',
-    email: 'sports.pets@dynastycouncil.in',
-    mandate:
-      'Coordinates Cricket Net slots, Tennis Court tournaments, Open Air Theatre movie nights, and Pet Garden etiquette.',
-    initials: 'AK',
-    isCoreExecutive: false,
-  },
-];
-
-export const COUNCIL_MINUTES: CouncilMinute[] = [
-  {
-    id: 'min-1',
-    meetingTitle: 'Q4 Council Review & IGBC Re-Certification Prep',
-    date: '2026-11-29',
-    quorum: '7 / 7 Council Members + 14 Tower Invitees',
-    resolutions: [
-      'Approved solar micro-inverter preventive maintenance ahead of the Dec 12 IGBC Platinum audit.',
-      'Designated 2 additional golf cart charging points near Tower 3 foyer.',
-      'Sanctioned ₹1.2L from the Community Fund for Estate Staff Winter Jackets & Education Stipends.',
-    ],
-  },
-  {
-    id: 'min-2',
-    meetingTitle: 'Clubhouse Winter Timings & Open Air Theatre Calendar',
-    date: '2026-11-08',
-    quorum: '6 / 7 Council Members',
-    resolutions: [
-      'Extended heated Main Pool hours from 6:30 AM to 9:00 PM with certified lifeguards on rotation.',
-      'Approved bi-weekly family movie nights at Open Air Theatre (Zone 14) through February 2027.',
-      'Established Pet Stead vaccination registry for safe off-leash play in Zone 28.',
-    ],
-  },
-];
-
-export const INITIAL_RESIDENTS: ResidentEntry[] = [
-  {
-    id: 'res-1',
-    familyName: 'Singhania Family',
-    primaryResident: 'Rajeshwar & Nandini Singhania',
-    tower: 'Tower 1',
-    floor: 33,
-    unitNumber: 'T1-3301',
-    unitType: 'Sky Duplex',
-    intercom: '1001',
-    occupation: 'Industrialist & Art Patron',
-    clubs: ['Council Executive', 'Golf & Tennis', 'Art Deco Heritage'],
-    badges: ['Council President', 'Sky Duplex'],
-    since: '2025',
-    emergencyBloodGroup: 'O+',
-  },
-  {
-    id: 'res-2',
-    familyName: 'Oberoi Household',
-    primaryResident: 'Meenakshi & Vivek Oberoi',
-    tower: 'Tower 2',
-    floor: 18,
-    unitNumber: 'T2-1802',
-    unitType: '4 BHK Residence',
-    intercom: '2002',
-    occupation: 'Environmental Architect & FinTech Lead',
-    clubs: ['IGBC Green Team', 'Hydroponics Collective', 'Jogging Club'],
-    badges: ['Council VP', 'EV Owner'],
-    since: '2025',
-    emergencyBloodGroup: 'A+',
-  },
-  {
-    id: 'res-3',
-    familyName: 'Krishnamurthy Family',
-    primaryResident: 'Arvind & Priya Krishnamurthy',
-    tower: 'Tower 3',
-    floor: 24,
-    unitNumber: 'T3-2401',
-    unitType: '4 BHK Residence',
-    intercom: '3001',
-    occupation: 'Corporate Counsel & Classical Vocalist',
-    clubs: ['Cultural Society', 'Senior Care Circle'],
-    badges: ['General Secretary'],
-    since: '2025',
-    emergencyBloodGroup: 'B+',
-  },
-  {
-    id: 'res-4',
-    familyName: 'Bansal Residence',
-    primaryResident: 'Siddharth & Ritu Bansal',
-    tower: 'Tower 1',
-    floor: 12,
-    unitNumber: 'T1-1202',
-    unitType: '4 BHK Residence',
-    intercom: '1122',
-    occupation: 'Chartered Accountant & Interior Stylist',
-    clubs: ['Finance Audit', 'Badminton & Tennis'],
-    badges: ['Treasurer', 'EV Owner'],
-    since: '2025',
-    emergencyBloodGroup: 'AB+',
-  },
-  {
-    id: 'res-5',
-    familyName: 'Gill Household',
-    primaryResident: 'Col. Harpreet & Gurpreet Gill',
-    tower: 'Tower 2',
-    floor: 9,
-    unitNumber: 'T2-0901',
-    unitType: '4 BHK Residence',
-    intercom: '2091',
-    occupation: 'Retd. Army Officer & Educator',
-    clubs: ['Senior Citizens Circle', 'Morning Walkers', 'Security Desk'],
-    badges: ['Security Chair', 'Pet Stead Member'],
-    since: '2025',
-    emergencyBloodGroup: 'O-',
-  },
-  {
-    id: 'res-6',
-    familyName: 'Malhotra Wellness Home',
-    primaryResident: 'Dr. Kavita & Sameer Malhotra',
-    tower: 'Tower 3',
-    floor: 15,
-    unitNumber: 'T3-1502',
-    unitType: '4 BHK Residence',
-    intercom: '3152',
-    occupation: 'Cardiologist & Aviation Consultant',
-    clubs: ['Meditation Garden', 'Sunrise Yoga', 'Health First Responders'],
-    badges: ['Wellness Chair', 'First Responder'],
-    since: '2025',
-    emergencyBloodGroup: 'A-',
-  },
-  {
-    id: 'res-7',
-    familyName: 'Kapoor Family',
-    primaryResident: 'Kabir & Ananya Kapoor',
-    tower: 'Tower 1',
-    floor: 21,
-    unitNumber: 'T1-2101',
-    unitType: '4 BHK Residence',
-    intercom: '1211',
-    occupation: 'Tech Founder & Product Designer',
-    clubs: ['Cricket Nets XI', 'Pet Stead', 'Skate & Cycling'],
-    badges: ['Pet Stead Member', 'Sports Lead'],
-    since: '2026',
-    emergencyBloodGroup: 'B+',
-  },
-  {
-    id: 'res-8',
-    familyName: 'Chatterjee Residence',
-    primaryResident: 'Debashish & Sohini Chatterjee',
-    tower: 'Tower 2',
-    floor: 28,
-    unitNumber: 'T2-2801',
-    unitType: '4 BHK Residence',
-    intercom: '2281',
-    occupation: 'Biotech Director & Author',
-    clubs: ['Book & Cinema Club', 'Hydroponics Collective'],
-    badges: ['Open Air Theatre Host'],
-    since: '2026',
-    emergencyBloodGroup: 'O+',
-  },
-  {
-    id: 'res-9',
-    familyName: 'Khanna Sky Duplex',
-    primaryResident: 'Rohan & Tara Khanna',
-    tower: 'Tower 3',
-    floor: 34,
-    unitNumber: 'T3-3402',
-    unitType: 'Sky Duplex',
-    intercom: '3342',
-    occupation: 'Venture Partner & Philanthropist',
-    clubs: ['Staff Welfare Cause', 'Tennis Doubles', 'Wine & Jazz'],
-    badges: ['Sky Duplex', 'Cause Patron'],
-    since: '2026',
-    emergencyBloodGroup: 'A+',
   },
 ];
 
@@ -536,7 +440,7 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     id: 'cause-1',
     title: 'IGBC Platinum Zero-Waste & Composting Drive',
     category: 'IGBC Sustainability',
-    lead: 'Meenakshi Oberoi · Tower 2',
+    lead: 'GDWA Sustainability Desk · Towers A, B & C',
     venue: 'Service Lobbies & Organic Composter Unit',
     nextDriveDate: '2026-12-14',
     targetLabel: '198 Apartments + 6 Duplexes',
@@ -545,11 +449,10 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     unitLabel: 'households pledged',
     supporters: 168,
     summary:
-      'Upholding Delhi NCR’s first IGBC Platinum Green Home certification with 100% source segregation, organic garden compost, and zero single-use plastics in the Clubhouse.',
+      'Upholding Delhi NCR’s first IGBC Platinum Green Home certification with 100% source segregation, organic garden compost, and zero single-use plastics.',
     impactHighlights: [
-      '4.2 tons of organic kitchen waste converted into estate garden manure quarterly',
+      '4.2 tons of kitchen waste converted into estate manure quarterly',
       'E-waste collection kiosk active at Commercial Plaza (Zone C)',
-      '100% treated greywater reused across Central Lawn & Boundary Plantation',
     ],
     image: '/images/project-information.webp',
   },
@@ -557,7 +460,7 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     id: 'cause-2',
     title: 'Hindon Green Belt & Native Boundary Plantation',
     category: 'IGBC Sustainability',
-    lead: 'Horticulture Circle · Towers 1–3',
+    lead: 'GDWA Horticulture Circle',
     venue: 'Boundary Plantation (Zone 39) & Mound (Zone 8)',
     nextDriveDate: '2026-12-21',
     targetLabel: '500 Native Saplings',
@@ -566,10 +469,10 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     unitLabel: 'saplings planted',
     supporters: 94,
     summary:
-      'Expanding bird-friendly native flora (Amaltas, Neem, Ashoka, and Bougainvillea) along our 5.8-acre perimeter facing the Hindon River corridor.',
+      'Expanding bird-friendly native flora along our 5.8-acre perimeter facing the Hindon River corridor.',
     impactHighlights: [
       'Natural dust & acoustic buffer along Noida Expressway approach',
-      'Solar-drip irrigation lines connected to rainwater harvesting reservoirs',
+      'Drip irrigation lines connected to rainwater harvesting reservoirs',
     ],
     image: '/images/overview.webp',
   },
@@ -577,7 +480,7 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     id: 'cause-3',
     title: 'Dynasty Hydroponic & Kitchen Garden Collective',
     category: 'IGBC Sustainability',
-    lead: 'Debashish Chatterjee · Tower 2',
+    lead: 'Residents Green Collective',
     venue: 'Garden Pavilion & Hydroponic Pods',
     nextDriveDate: '2026-12-13',
     targetLabel: '120 Weekly Harvest Baskets',
@@ -586,10 +489,10 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     unitLabel: 'baskets / month',
     supporters: 79,
     summary:
-      'Resident-funded hydroponic racks supplying pesticide-free leafy greens and culinary herbs, with surplus shared with seniors and staff families.',
+      'Resident-supported hydroponic racks supplying pesticide-free leafy greens and culinary herbs.',
     impactHighlights: [
       'Uses 90% less water than traditional soil beds',
-      'Hands-on weekend gardening mornings for Children’s Park kids',
+      'Weekend gardening sessions for Children’s Park kids',
     ],
     image: '/images/gulshan-dynasty-gallery-3.webp',
   },
@@ -597,7 +500,7 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     id: 'cause-4',
     title: 'Estate Staff Welfare & Children’s Education Fund',
     category: 'Community Welfare',
-    lead: 'Rohan & Tara Khanna · Tower 3',
+    lead: 'GDWA Welfare Committee',
     venue: 'Banquet Hall & Welfare Desk',
     nextDriveDate: '2026-12-24',
     targetLabel: '₹4,50,000 Annual Corpus',
@@ -606,10 +509,10 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     unitLabel: 'INR raised',
     supporters: 131,
     summary:
-      'Supporting our security guards, horticulture staff, golf-cart drivers, and housekeeping teams with winter gear, health camps, and school scholarships for their children.',
+      'Supporting estate security, horticulture, golf-cart, and housekeeping teams with winter gear and school stipends.',
     impactHighlights: [
-      '42 children receiving annual textbook & tuition stipends',
-      'Bi-annual preventive health & eye checkups organized by resident doctors',
+      'Annual textbook & tuition stipends for staff children',
+      'Bi-annual preventive health checkups',
     ],
     image: '/images/Handover-Moments-3.webp',
   },
@@ -617,7 +520,7 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     id: 'cause-5',
     title: 'Paws of Dynasty — Pet Stead & Ethical Care',
     category: 'Pet & Nature Care',
-    lead: 'Kabir & Ananya Kapoor · Tower 1',
+    lead: 'Pet Garden Community',
     venue: 'Pet Garden (Zone 28)',
     nextDriveDate: '2026-12-22',
     targetLabel: '60 Vaccinated Pets & Care Kits',
@@ -626,10 +529,10 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     unitLabel: 'pets registered',
     supporters: 64,
     summary:
-      'Keeping our dedicated Pet Stead clean, joyful, and safe while supporting nearby Sector 144 community animal vaccination & winter shelter drives.',
+      'Keeping our dedicated Pet Garden safe and supporting nearby Sector 144 animal vaccination drives.',
     impactHighlights: [
       'Bi-monthly mobile vet clinic & anti-rabies camp',
-      'Eco-friendly biodegradable waste dispensers across Pergola Walkway',
+      'Biodegradable waste dispensers across Pergola Walkway',
     ],
     image: '/images/gulshan-dynasty-gallery-5.webp',
   },
@@ -637,7 +540,7 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     id: 'cause-6',
     title: 'Senior Serenity & Digital Wellness Circle',
     category: 'Senior Wellness',
-    lead: 'Col. Harpreet Gill & Dr. Kavita Malhotra',
+    lead: 'Senior Citizens’ Park Circle',
     venue: "Senior Citizens' Park (Zone 10) & Reflexology Path (Zone 12)",
     nextDriveDate: '2026-12-16',
     targetLabel: '40 Senior Members Active',
@@ -646,10 +549,10 @@ export const INITIAL_CAUSES: CommunityCause[] = [
     unitLabel: 'seniors participating',
     supporters: 57,
     summary:
-      'Weekly morning tea circles, reflexology walks, blood-pressure checkups, and youth-led smartphone/UPI safety clinics for our elder residents.',
+      'Morning tea circles, reflexology walks, and digital safety clinics for our elder residents.',
     impactHighlights: [
-      'Every Wednesday morning chai & newspaper club at Garden Pavilion',
-      'Priority Golf Cart pick-up service for senior residents',
+      'Weekly chai & newspaper club at Garden Pavilion',
+      'Priority Golf Cart pick-up service',
     ],
     image: '/images/Handover-Moments-6.webp',
   },

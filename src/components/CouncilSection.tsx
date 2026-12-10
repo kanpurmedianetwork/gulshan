@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { Check, ChevronDown, ShieldCheck } from 'lucide-react';
-import { COUNCIL_MEMBERS, COUNCIL_MINUTES } from '../data/portalData';
+import {
+  COUNCIL_MINUTES,
+  GDWA_METADATA,
+  MANAGING_COMMITTEE_CANDIDATES,
+  OFFICE_BEARER_CANDIDATES,
+} from '../data/portalData';
 import type { CouncilInquiry } from '../hooks/usePortalState';
 
 interface CouncilSectionProps {
@@ -9,12 +14,17 @@ interface CouncilSectionProps {
 }
 
 export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionProps) {
+  const [towerFilter, setTowerFilter] = useState<'All' | 'A' | 'B' | 'C'>('All');
   const [senderName, setSenderName] = useState('');
   const [unitNumber, setUnitNumber] = useState('');
   const [topic, setTopic] = useState('Sustainability & IGBC');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
   const [showMinutes, setShowMinutes] = useState(false);
+
+  const filteredMC = MANAGING_COMMITTEE_CANDIDATES.filter(
+    (c) => towerFilter === 'All' || c.tower === towerFilter,
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,50 +53,129 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-[#0E0D0C]" />
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-end">
-          <div>
+          <div className="space-y-2">
             <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#FB9186]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              2026 – 2028 RWA Governance
+              Reg. {GDWA_METADATA.registrationNo}
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-normal uppercase tracking-[0.14em] sm:text-4xl">
+            <h1 className="font-serif text-3xl font-normal uppercase tracking-[0.14em] sm:text-4xl">
               Council of Dynasty
             </h1>
+            <p className="text-xs text-white/60">
+              {GDWA_METADATA.associationName} · Office: {GDWA_METADATA.registeredOffice}
+            </p>
           </div>
-          <p className="text-xs uppercase tracking-[0.18em] text-white/55">
-            3 Towers · 198 Apartments · 6 Duplexes
-          </p>
+          <div className="text-xs uppercase tracking-[0.16em] text-white/60 md:text-right">
+            <p>Election Ballot Roster</p>
+            <p className="mt-0.5 text-[#FB9186]">{GDWA_METADATA.electionDate}</p>
+          </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-5 sm:px-8">
-        {/* Clean Minimal Council Grid */}
-        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {COUNCIL_MEMBERS.map((m) => (
-            <div
-              key={m.id}
-              className="flex flex-col justify-between rounded-2xl border border-black/[0.07] bg-white p-6"
-            >
-              <div>
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
-                    {m.initials}
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C86D62]">
-                      {m.role}
-                    </p>
-                    <h2 className="font-serif text-lg text-[#171615]">{m.name}</h2>
+        {/* Office Bearers Ballot Slate */}
+        <section className="space-y-5">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C86D62]">
+              Office Bearer Nominations · {GDWA_METADATA.electionDate}
+            </p>
+            <h2 className="mt-1 font-serif text-2xl uppercase tracking-[0.12em] text-[#171615]">
+              President · Secretary · Joint Secretary
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {(['President', 'Secretary', 'Joint Secretary'] as const).map((post) => {
+              const nominees = OFFICE_BEARER_CANDIDATES.filter((c) => c.post === post);
+              return (
+                <div
+                  key={post}
+                  className="rounded-2xl border border-black/[0.07] bg-white p-6"
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C86D62]">
+                    {post}
+                  </p>
+                  <div className="mt-4 space-y-3">
+                    {nominees.map((nom) => (
+                      <div
+                        key={nom.id}
+                        className="flex items-center justify-between rounded-xl border border-black/[0.05] bg-[#FAF9F7] px-3.5 py-3"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
+                            {nom.initials}
+                          </div>
+                          <div>
+                            <p className="font-serif text-sm font-medium text-[#171615]">
+                              {nom.name}
+                            </p>
+                            <p className="text-[11px] text-[#7A746E]">Apt {nom.aptNo}</p>
+                          </div>
+                        </div>
+                        <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#57534E] ring-1 ring-black/[0.07]">
+                          {nom.ballotNo}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-[#57534E]">{m.mandate}</p>
-              </div>
+              );
+            })}
+          </div>
+        </section>
 
-              <div className="mt-5 flex items-center justify-between border-t border-black/[0.05] pt-3.5 text-[11px] text-[#7A746E]">
-                <span>{m.towerUnit}</span>
-                <span className="font-medium text-[#171615]">{m.intercom}</span>
-              </div>
+        {/* Managing Committee Members (MC-1 to MC-25) */}
+        <section className="space-y-5">
+          <div className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C86D62]">
+                Managing Committee · MC-1 to MC-25
+              </p>
+              <h2 className="mt-1 font-serif text-2xl uppercase tracking-[0.12em] text-[#171615]">
+                Committee Candidates ({filteredMC.length})
+              </h2>
             </div>
-          ))}
+
+            <div className="flex gap-2">
+              {(['All', 'A', 'B', 'C'] as const).map((tw) => (
+                <button
+                  key={tw}
+                  onClick={() => setTowerFilter(tw)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                    towerFilter === tw
+                      ? 'bg-[#0E0D0C] text-white'
+                      : 'text-[#57534E] hover:bg-black/[0.05]'
+                  }`}
+                >
+                  {tw === 'All' ? 'All Towers' : `Tower ${tw}`}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredMC.map((mc) => (
+              <div
+                key={mc.id}
+                className="flex items-center justify-between rounded-2xl border border-black/[0.07] bg-white px-5 py-4"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
+                    {mc.initials}
+                  </div>
+                  <div>
+                    <p className="font-serif text-base text-[#171615]">{mc.name}</p>
+                    <p className="text-xs text-[#7A746E]">
+                      Apt {mc.aptNo} · Tower {mc.tower}
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-full bg-[#FAF8F5] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#C86D62] ring-1 ring-black/[0.06]">
+                  {mc.ballotNo}
+                </span>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Bottom Split: Resolutions Drawer + Concise Message Form */}
@@ -98,10 +187,10 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
             >
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C86D62]">
-                  Governance Archive
+                  GDWA Archive
                 </p>
                 <p className="mt-0.5 font-serif text-base text-[#171615]">
-                  Recent Council Resolutions ({COUNCIL_MINUTES.length})
+                  Association Records & Minutes ({COUNCIL_MINUTES.length})
                 </p>
               </div>
               <ChevronDown
@@ -136,13 +225,13 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
 
           <div className="rounded-2xl border border-black/[0.07] bg-white p-6 lg:col-span-6">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C86D62]">
-              Direct Desk
+              GDWA Desk
             </p>
             <h2 className="mt-1 font-serif text-xl text-[#171615]">Message the Council</h2>
 
             {sent && (
               <p className="mt-3 rounded-xl bg-emerald-50 px-3.5 py-2 text-xs text-emerald-800">
-                Logged for the Council docket.
+                Logged for the GDWA Council docket.
               </p>
             )}
 
@@ -159,7 +248,7 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
                   required
                   value={unitNumber}
                   onChange={(e) => setUnitNumber(e.target.value)}
-                  placeholder="Unit (e.g. T2-1802) *"
+                  placeholder="Apt (e.g. A-2402) *"
                   className="rounded-xl border border-black/10 bg-[#FAF9F7] px-3.5 py-2 text-xs focus:outline-none"
                 />
               </div>
@@ -171,7 +260,7 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
                 <option value="Sustainability & IGBC">Sustainability & IGBC</option>
                 <option value="Security & Mobility">7-Tier Security & Golf Carts</option>
                 <option value="Clubhouse & Sports">Clubhouse & Sports</option>
-                <option value="CAM & Maintenance">CAM & Maintenance</option>
+                <option value="GDWA Governance">GDWA Governance & CAM</option>
               </select>
               <textarea
                 required

@@ -40,7 +40,7 @@ interface StoredPortalState {
   amenityBookings: AmenityBooking[];
 }
 
-const STORAGE_KEY = 'gulshan_dynasty_portal_v2';
+const STORAGE_KEY = 'gulshan_dynasty_portal_v3';
 
 const DEFAULT_STATE: StoredPortalState = {
   notices: INITIAL_NOTICES,
