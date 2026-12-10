@@ -28,6 +28,33 @@ export interface AmenityBooking {
   slot: string;
 }
 
+export interface MembershipApplication {
+  id: string;
+  referenceNo: string;
+  membershipType: 'Life Member' | 'Yearly Member';
+  feeAmount: number;
+  applicantName: string;
+  fatherOrHusbandName: string;
+  gulshanAddress: string;
+  correspondenceAddress: string;
+  dob: string;
+  occupation: string;
+  phone: string;
+  email: string;
+  pan: string;
+  idProofType: string;
+  idProofFileName: string;
+  ownershipProofType: string;
+  ownershipProofFileName: string;
+  paymentMode: 'UPI / Scan & Pay' | 'Cheque / DD' | 'Cash';
+  paymentReference: string;
+  paymentDate: string;
+  place: string;
+  declarationAccepted: boolean;
+  submittedAt: string;
+  photoDataUrl?: string;
+}
+
 interface StoredPortalState {
   notices: NoticeItem[];
   acknowledgedNoticeIds: string[];
@@ -38,6 +65,7 @@ interface StoredPortalState {
   pledgedCauseIds: string[];
   councilInquiries: CouncilInquiry[];
   amenityBookings: AmenityBooking[];
+  membershipApplications: MembershipApplication[];
 }
 
 const STORAGE_KEY = 'gulshan_dynasty_portal_v3';
@@ -52,6 +80,7 @@ const DEFAULT_STATE: StoredPortalState = {
   pledgedCauseIds: ['cause-1'],
   councilInquiries: [],
   amenityBookings: [],
+  membershipApplications: [],
 };
 
 function loadInitialState(): StoredPortalState {
@@ -69,6 +98,7 @@ function loadInitialState(): StoredPortalState {
       pledgedCauseIds: parsed.pledgedCauseIds ?? DEFAULT_STATE.pledgedCauseIds,
       councilInquiries: parsed.councilInquiries ?? [],
       amenityBookings: parsed.amenityBookings ?? [],
+      membershipApplications: parsed.membershipApplications ?? [],
     };
   } catch {
     return DEFAULT_STATE;
@@ -216,6 +246,26 @@ export function usePortalState() {
     }));
   };
 
+  const submitMembershipApplication = (
+    app: Omit<MembershipApplication, 'id' | 'referenceNo' | 'submittedAt'>,
+  ) => {
+    const newApp: MembershipApplication = {
+      ...app,
+      id: `mem-${Date.now()}`,
+      referenceNo: `GDWA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+      submittedAt: new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }),
+    };
+    setState((prev) => ({
+      ...prev,
+      membershipApplications: [newApp, ...prev.membershipApplications],
+    }));
+    return newApp;
+  };
+
   return {
     ...state,
     toggleAcknowledgeNotice,
@@ -226,5 +276,6 @@ export function usePortalState() {
     addCause,
     submitCouncilInquiry,
     bookAmenity,
+    submitMembershipApplication,
   };
 }

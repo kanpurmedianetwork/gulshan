@@ -24,11 +24,11 @@ export function Footer({ onSelectTab }: FooterProps) {
               {ESTATE_IDENTITY.contact.registeredOffice}
             </p>
             <div className="flex flex-wrap gap-5 text-xs text-white/75">
+              <a href={`mailto:${ESTATE_IDENTITY.contact.associationEmail}`} className="hover:text-[#FB9186]">
+                {ESTATE_IDENTITY.contact.associationEmail}
+              </a>
               <a href={`tel:${ESTATE_IDENTITY.contact.phone}`} className="hover:text-[#FB9186]">
                 {ESTATE_IDENTITY.contact.phone}
-              </a>
-              <a href={`mailto:${ESTATE_IDENTITY.contact.email}`} className="hover:text-[#FB9186]">
-                {ESTATE_IDENTITY.contact.email}
               </a>
             </div>
           </div>
@@ -47,6 +47,9 @@ export function Footer({ onSelectTab }: FooterProps) {
               </button>
               <button onClick={() => go('causes')} className="block text-white/75 hover:text-white">
                 Causes
+              </button>
+              <button onClick={() => go('membership')} className="block text-white/75 hover:text-white">
+                GDWA Membership Form
               </button>
             </div>
             <div className="space-y-2.5">

@@ -92,10 +92,19 @@ export interface CommunityCause {
 
 export const GDWA_METADATA = {
   associationName: 'Gulshan Dynasty Welfare Association',
+  associationHindi: 'गुलशन डायनेस्टी वेलफेयर एसोसिएशन',
   registrationNo: 'GBN/07120/2025-2026 dated 23.12.2025',
   registeredOffice:
     'A-2402, Gulshan Dynasty, Sector 144, Noida, Distt. Gautam Budh Nagar UP 201304',
+  email: 'admin@dynastyresidents.in',
+  presidentOfficeAddress: 'GDWA, Gulshan Dynasty, Noida - 201306',
   electionDate: '3rd May 2026',
+  upiId: 'MSGULSHANDYNASTYWELFAREASSOCIATION.eazypay@icici',
+  upiPayeeName: 'M/S. GULSHAN DYNASTY WELFARE ASSOCIATION',
+  membershipFees: {
+    life: 10000,
+    yearly: 1000,
+  },
 };
 
 function getInitials(name: string): string {

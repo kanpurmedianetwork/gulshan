@@ -7,6 +7,7 @@ export type PortalTab =
   | 'council'
   | 'directory'
   | 'causes'
+  | 'membership'
   | 'estate';
 
 interface NavbarProps {
@@ -21,6 +22,7 @@ const NAV_ITEMS: { id: PortalTab; label: string }[] = [
   { id: 'council', label: 'Council' },
   { id: 'directory', label: 'Directory' },
   { id: 'causes', label: 'Causes' },
+  { id: 'membership', label: 'Membership' },
   { id: 'estate', label: 'Estate' },
 ];
 

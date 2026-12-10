@@ -94,6 +94,8 @@ export const ESTATE_IDENTITY = {
   ],
   contact: {
     associationName: 'Gulshan Dynasty Welfare Association',
+    associationHindi: 'गुलशन डायनेस्टी वेलफेयर एसोसिएशन',
+    associationEmail: 'admin@dynastyresidents.in',
     registrationNo: 'GBN/07120/2025-2026 dated 23.12.2025',
     registeredOffice: 'A-2402, Gulshan Dynasty, Sector 144, Noida, Distt. Gautam Budh Nagar UP 201304',
     corporateOffice: '7th Floor, Plot No. C3-E1, Gulshan One29, Sector 129, Noida - 201304 (U.P.), India',

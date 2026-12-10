@@ -102,10 +102,10 @@ export function OverviewSection({
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
                 <button
-                  onClick={() => go('estate')}
+                  onClick={() => go('membership')}
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white backdrop-blur-md transition hover:bg-white/15"
                 >
-                  41-Zone Site Plan
+                  GDWA Membership
                 </button>
               </div>
             </div>

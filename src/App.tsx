@@ -5,6 +5,7 @@ import { DirectorySection } from './components/DirectorySection';
 import { EstateSection } from './components/EstateSection';
 import { EventsNoticesSection } from './components/EventsNoticesSection';
 import { Footer } from './components/Footer';
+import { MembershipSection } from './components/MembershipSection';
 import { Navbar, type PortalTab } from './components/Navbar';
 import { OverviewSection } from './components/OverviewSection';
 import { MANAGING_COMMITTEE_CANDIDATES, OFFICE_BEARER_CANDIDATES } from './data/portalData';
@@ -70,6 +71,13 @@ export function App() {
             pledgedCauseIds={portal.pledgedCauseIds}
             onTogglePledge={portal.togglePledgeCause}
             onAddCause={portal.addCause}
+          />
+        )}
+
+        {activeTab === 'membership' && (
+          <MembershipSection
+            applications={portal.membershipApplications}
+            onSubmitApplication={portal.submitMembershipApplication}
           />
         )}
 
