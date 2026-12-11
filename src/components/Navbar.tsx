@@ -14,6 +14,7 @@ interface NavbarProps {
   activeTab: PortalTab;
   onSelectTab: (tab: PortalTab) => void;
   urgentNoticesCount: number;
+  onOpenAnnouncements: () => void;
 }
 
 const NAV_ITEMS: { id: PortalTab; label: string }[] = [
@@ -26,7 +27,12 @@ const NAV_ITEMS: { id: PortalTab; label: string }[] = [
   { id: 'estate', label: 'Estate' },
 ];
 
-export function Navbar({ activeTab, onSelectTab, urgentNoticesCount }: NavbarProps) {
+export function Navbar({
+  activeTab,
+  onSelectTab,
+  urgentNoticesCount,
+  onOpenAnnouncements,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -103,7 +109,7 @@ export function Navbar({ activeTab, onSelectTab, urgentNoticesCount }: NavbarPro
         {/* Right Minimal Pill + Mobile Trigger */}
         <div className="flex items-center gap-3">
           <button
-            onClick={() => handleNav('events-notices')}
+            onClick={onOpenAnnouncements}
             className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md transition hover:border-[#FB9186]/60 hover:bg-white/15 sm:inline-flex"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#FB9186]" />
