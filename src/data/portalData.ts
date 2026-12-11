@@ -19,6 +19,7 @@ export interface NoticeItem {
   details: string;
   pinned?: boolean;
   acknowledgedCount: number;
+  bannerImage?: string;
 }
 
 export interface ResidentEvent {
@@ -283,6 +284,22 @@ export const COUNCIL_MINUTES: CouncilMinute[] = [
 
 export const INITIAL_NOTICES: NoticeItem[] = [
   {
+    id: 'not-badminton-2026',
+    title: 'The Dynasty Badminton Champions League! — 12th & 13th December, 2026',
+    category: 'Community',
+    priority: 'Urgent',
+    date: '2026-12-11',
+    issuedBy: 'Gulshan Dynasty Sports & Cultural Committee',
+    referenceNo: 'GDWA/SPT/2026-121',
+    pinned: true,
+    acknowledgedCount: 158,
+    bannerImage: '/images/events/badminton-champions-league.jpg',
+    summary:
+      'Two-day inter-tower badminton championship across Towers A, B, and C on 12th & 13th December, 2026. Residents & families invited to participate and cheer.',
+    details:
+      'Matches take place on 12th & 13th December, 2026 across Singles, Doubles, and Junior categories. All participants are requested to report 20 minutes prior to their fixtures in non-marking court shoes.',
+  },
+  {
     id: 'not-1',
     title: 'GDWA Registration & Managing Committee Governance Update',
     category: 'Circular',
@@ -358,6 +375,21 @@ export const INITIAL_NOTICES: NoticeItem[] = [
 ];
 
 export const INITIAL_EVENTS: ResidentEvent[] = [
+  {
+    id: 'evt-badminton-2026',
+    title: 'The Dynasty Badminton Champions League!',
+    date: '12th & 13th Dec 2026',
+    time: '08:00 AM – 08:00 PM',
+    venue: 'Dynasty Badminton Courts',
+    sitePlanZone: 'Clubhouse & Sports Zone',
+    category: 'Sports',
+    host: 'GDWA Sports Committee',
+    capacity: 160,
+    attendees: 118,
+    description:
+      'The flagship two-day inter-tower Badminton Champions League for Towers A, B, and C residents across Singles, Doubles, and Junior brackets.',
+    image: '/images/events/badminton-champions-league.jpg',
+  },
   {
     id: 'evt-1',
     title: 'Sunrise Pranayama & Sound Bath at Meditation Garden',

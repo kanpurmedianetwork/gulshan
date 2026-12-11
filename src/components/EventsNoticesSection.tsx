@@ -100,6 +100,46 @@ export function EventsNoticesSection({
       </section>
 
       <div className="mx-auto max-w-7xl space-y-14 px-5 sm:px-8">
+        {/* Featured Announcement Spotlight */}
+        {notices
+          .filter((n) => n.bannerImage)
+          .slice(0, 1)
+          .map((featured) => {
+            const isAck = acknowledgedNoticeIds.includes(featured.id);
+            return (
+              <section
+                key={featured.id}
+                className="overflow-hidden rounded-3xl border border-black/[0.08] bg-[#0E0D0C] text-white shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+              >
+                <img
+                  src={featured.bannerImage}
+                  alt={featured.title}
+                  className="max-h-[420px] w-full object-cover"
+                />
+                <div className="flex flex-col justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FB9186]">
+                      Featured Announcement · {featured.referenceNo}
+                    </p>
+                    <h2 className="font-serif text-lg sm:text-xl">{featured.title}</h2>
+                    <p className="text-xs text-white/65">{featured.summary}</p>
+                  </div>
+                  <button
+                    onClick={() => onToggleAcknowledge(featured.id)}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                      isAck
+                        ? 'bg-[#16362E] text-white'
+                        : 'bg-white text-[#0E0D0C] hover:bg-[#FB9186]'
+                    }`}
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    {isAck ? 'Noted' : 'Acknowledge'} ({featured.acknowledgedCount})
+                  </button>
+                </div>
+              </section>
+            );
+          })}
+
         {/* Minimal Filter Strip */}
         <div className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-5 sm:flex-row sm:items-center">
           <div className="flex gap-2">
@@ -183,7 +223,14 @@ export function EventsNoticesSection({
                     </div>
 
                     {isOpen && (
-                      <div className="mt-3 space-y-1.5 border-t border-black/[0.05] pt-3 text-xs leading-relaxed text-[#57534E]">
+                      <div className="mt-3 space-y-3 border-t border-black/[0.05] pt-3 text-xs leading-relaxed text-[#57534E]">
+                        {n.bannerImage && (
+                          <img
+                            src={n.bannerImage}
+                            alt={n.title}
+                            className="max-h-64 w-full rounded-xl object-cover"
+                          />
+                        )}
                         <p>{n.details}</p>
                         <p className="text-[11px] text-[#8A847D]">
                           {n.referenceNo} · {n.issuedBy}

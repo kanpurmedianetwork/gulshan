@@ -57,6 +57,7 @@ export function OverviewSection({
   }, []);
 
   const currentSlide = HERO_SLIDES[slideIdx];
+  const featuredAnnouncement = notices.find((n) => n.bannerImage);
   const topNotice = notices.find((n) => n.pinned) ?? notices[0];
   const nextEvent = events[0];
   const leadCause = causes[0];
@@ -160,6 +161,34 @@ export function OverviewSection({
             {ESTATE_IDENTITY.statusBadge}
           </span>
         </div>
+
+        {featuredAnnouncement?.bannerImage && (
+          <button
+            onClick={() => go('events-notices')}
+            className="group mb-6 block w-full overflow-hidden rounded-3xl border border-black/[0.08] bg-[#0E0D0C] text-left shadow-[0_18px_48px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5"
+          >
+            <div className="relative overflow-hidden">
+              <img
+                src={featuredAnnouncement.bannerImage}
+                alt={featuredAnnouncement.title}
+                className="max-h-[340px] w-full object-cover transition duration-500 group-hover:scale-[1.01]"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0E0D0C] px-6 py-4 text-white">
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FB9186]">
+                    Announcement · 12th & 13th Dec 2026
+                  </span>
+                  <p className="mt-0.5 font-serif text-base sm:text-lg">
+                    {featuredAnnouncement.title}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white group-hover:bg-white group-hover:text-[#0E0D0C]">
+                  View Announcement <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </div>
+          </button>
+        )}
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {/* Notice */}
