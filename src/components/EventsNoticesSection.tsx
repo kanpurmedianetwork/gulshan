@@ -1,6 +1,12 @@
 import { useState } from 'react';
-import { Bell, CalendarDays, Check, Plus, Search, X } from 'lucide-react';
-import type { NoticeCategory, NoticeItem, NoticePriority, ResidentEvent } from '../data/portalData';
+import { Bell, CalendarDays, Check, Plus, Search, Trophy, X } from 'lucide-react';
+import {
+  BADMINTON_LEAGUE,
+  type NoticeCategory,
+  type NoticeItem,
+  type NoticePriority,
+  type ResidentEvent,
+} from '../data/portalData';
 
 interface EventsNoticesSectionProps {
   notices: NoticeItem[];
@@ -24,6 +30,9 @@ export function EventsNoticesSection({
   const [viewMode, setViewMode] = useState<'all' | 'events' | 'notices'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [scheduleTab, setScheduleTab] = useState<'matches' | 'group-a' | 'group-b' | 'poster'>(
+    'matches',
+  );
   const [showModal, setShowModal] = useState(false);
 
   const [title, setTitle] = useState('');
@@ -100,7 +109,7 @@ export function EventsNoticesSection({
       </section>
 
       <div className="mx-auto max-w-7xl space-y-14 px-5 sm:px-8">
-        {/* Featured Announcement Spotlight */}
+        {/* Featured Announcement Spotlight + Tournament Schedule */}
         {notices
           .filter((n) => n.bannerImage)
           .slice(0, 1)
@@ -135,6 +144,92 @@ export function EventsNoticesSection({
                     <Check className="h-3.5 w-3.5" />
                     {isAck ? 'Noted' : 'Acknowledge'} ({featured.acknowledgedCount})
                   </button>
+                </div>
+
+                {/* Match Sequence & Teams Schedule */}
+                <div className="border-t border-white/10 bg-[#141311] px-6 py-6 sm:px-8">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FB9186]">
+                      <Trophy className="h-3.5 w-3.5" />
+                      Tournament Schedule & Teams
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        { id: 'matches', label: 'Match Sequence (6)' },
+                        { id: 'group-a', label: 'Group A (3 Teams)' },
+                        { id: 'group-b', label: 'Group B (3 Teams)' },
+                        { id: 'poster', label: 'Official Poster' },
+                      ].map((tab) => (
+                        <button
+                          key={tab.id}
+                          onClick={() => setScheduleTab(tab.id as typeof scheduleTab)}
+                          className={`rounded-full px-3.5 py-1 text-[11px] font-medium transition ${
+                            scheduleTab === tab.id
+                              ? 'bg-white text-[#0E0D0C]'
+                              : 'border border-white/15 text-white/70 hover:bg-white/10'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {scheduleTab === 'matches' && (
+                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {BADMINTON_LEAGUE.matches.map((m) => (
+                        <div
+                          key={m.matchNo}
+                          className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                        >
+                          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em]">
+                            <span className="font-semibold text-[#FB9186]">Match {m.matchNo}</span>
+                            <span className="text-white/50">{m.group}</span>
+                          </div>
+                          <p className="mt-2 font-serif text-sm text-white">{m.teamOne}</p>
+                          <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">vs</p>
+                          <p className="font-serif text-sm text-white">{m.teamTwo}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(scheduleTab === 'group-a' || scheduleTab === 'group-b') && (
+                    <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                      {BADMINTON_LEAGUE.teams
+                        .filter((t) =>
+                          scheduleTab === 'group-a' ? t.group === 'Group A' : t.group === 'Group B',
+                        )
+                        .map((team) => (
+                          <div
+                            key={team.id}
+                            className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                          >
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FB9186]">
+                              {team.code} · {team.group}
+                            </p>
+                            <h3 className="mt-1 font-serif text-base text-white">{team.name}</h3>
+                            <ul className="mt-3 space-y-1.5 border-t border-white/10 pt-3 text-xs text-white/75">
+                              {team.pairs.map((pair, idx) => (
+                                <li key={idx} className="leading-snug">
+                                  {idx + 1}. {pair}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                    </div>
+                  )}
+
+                  {scheduleTab === 'poster' && (
+                    <div className="mt-5 overflow-hidden rounded-2xl border border-white/10">
+                      <img
+                        src={BADMINTON_LEAGUE.scheduleImage}
+                        alt="Dynasty Badminton Champions League Group A, Group B and Match Sequence"
+                        className="w-full object-contain"
+                      />
+                    </div>
+                  )}
                 </div>
               </section>
             );

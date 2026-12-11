@@ -374,6 +374,116 @@ export const INITIAL_NOTICES: NoticeItem[] = [
   },
 ];
 
+export interface BadmintonTeam {
+  id: string;
+  code: string;
+  name: string;
+  group: 'Group A' | 'Group B';
+  pairs: string[];
+}
+
+export interface BadmintonMatch {
+  matchNo: number;
+  group: 'Group A' | 'Group B';
+  teamOne: string;
+  teamTwo: string;
+}
+
+export const BADMINTON_LEAGUE = {
+  title: 'The Dynasty Badminton Champions League!',
+  dates: '12th & 13th December, 2026',
+  bannerImage: '/images/events/badminton-champions-league.jpg',
+  scheduleImage: '/images/events/badminton-schedule.jpg',
+  teams: [
+    {
+      id: 'team-a',
+      code: 'Team A',
+      name: 'Baazigar',
+      group: 'Group A',
+      pairs: [
+        'Varun Goyal & Mayur Mundada',
+        'Saksham Singla & Sandeep Thapliyal',
+        'Deepak Sapra & Rupal Gupta',
+        'Pankaj Mishra & Vaibhav Batra',
+        'Vikas Dhawan & Ravinder Jain / Archit Gupta',
+      ],
+    },
+    {
+      id: 'team-b',
+      code: 'Team B',
+      name: 'Dynasty Dominators',
+      group: 'Group A',
+      pairs: [
+        'Shivansh Binani & Digvijay',
+        'Yogesh Chugh & Himanshu Yadav',
+        'Bibek Singh Dhody & Mohit Abhayraj Chhajer',
+        'Gaurav Malik & Vibhor Gupta',
+        'Mukesh Singla & Manoj Bansal / Friyan Bajan',
+      ],
+    },
+    {
+      id: 'team-c',
+      code: 'Team C',
+      name: 'Dynasty Dons',
+      group: 'Group A',
+      pairs: [
+        'Pratyush Aggarwal & Bhanu Binani',
+        'Shivl Alissaria & Ayaan Agarwal',
+        'Anurag Jain & Himanshu Goyal',
+        'Raman Vij & Rohit Kohli',
+        'Dhruav Sharma & Arpit Jaipuria',
+      ],
+    },
+    {
+      id: 'team-d',
+      code: 'Team D',
+      name: 'Dynasty Dabangs',
+      group: 'Group B',
+      pairs: [
+        'Nitin Gupta & Deepak Mehta',
+        'Gurveer Singh & Ashish Vaish',
+        'Parv Gupta & Sonam Tayal',
+        'Kartik Singhal & Ashish Sainii',
+        'Shivani Tayal & Ritu Alissaria',
+      ],
+    },
+    {
+      id: 'team-e',
+      code: 'Team E',
+      name: 'Dynasty Hawks',
+      group: 'Group B',
+      pairs: [
+        'Ashish Gujral & Hari Shankar Yadav',
+        'Bharat Jindal & Neer Gupta',
+        'Kritik Kohli & Jagdish Nagpal',
+        'Rajeev Chopra & Gaurav Sharma',
+        'Ankit Tayal & Khushali',
+      ],
+    },
+    {
+      id: 'team-f',
+      code: 'Team F',
+      name: 'GOD (Gangs of Dynasty)',
+      group: 'Group B',
+      pairs: [
+        'Rachit Gupta & Chirag Mittal',
+        'Ikjot Singh Dhody & Sumit Tayal',
+        'Mohit Kalra & Suhani Alissaria',
+        'Swati Aggarwal & Vidhi Gupta',
+        'Charandeep Singh & Preeti Goyal',
+      ],
+    },
+  ] as BadmintonTeam[],
+  matches: [
+    { matchNo: 1, group: 'Group A', teamOne: 'Dynasty Dons', teamTwo: 'Baazigar' },
+    { matchNo: 2, group: 'Group B', teamOne: 'Dynasty Hawks', teamTwo: 'GOD (Gangs of Dynasty)' },
+    { matchNo: 3, group: 'Group A', teamOne: 'Dynasty Dominators', teamTwo: 'Dynasty Dons' },
+    { matchNo: 4, group: 'Group B', teamOne: 'GOD (Gangs of Dynasty)', teamTwo: 'Dynasty Dabangs' },
+    { matchNo: 5, group: 'Group A', teamOne: 'Baazigar', teamTwo: 'Dynasty Dominators' },
+    { matchNo: 6, group: 'Group B', teamOne: 'Dynasty Dabangs', teamTwo: 'Dynasty Hawks' },
+  ] as BadmintonMatch[],
+};
+
 export const INITIAL_EVENTS: ResidentEvent[] = [
   {
     id: 'evt-badminton-2026',

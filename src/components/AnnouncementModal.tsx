@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Bell, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import type { NoticeItem } from '../data/portalData';
+import { ArrowUpRight, Bell, Check, ChevronLeft, ChevronRight, Trophy, X } from 'lucide-react';
+import { BADMINTON_LEAGUE, type NoticeItem } from '../data/portalData';
 
 interface AnnouncementModalProps {
   isOpen: boolean;
@@ -20,6 +20,7 @@ export function AnnouncementModal({
   onClose,
 }: AnnouncementModalProps) {
   const [index, setIndex] = useState(0);
+  const [showSchedule, setShowSchedule] = useState(true);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -43,7 +44,7 @@ export function AnnouncementModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#0E0D0C] text-white shadow-[0_32px_80px_rgba(0,0,0,0.65)]"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0E0D0C] text-white shadow-[0_32px_80px_rgba(0,0,0,0.65)]"
       >
         {/* Close Button */}
         <button
@@ -80,6 +81,46 @@ export function AnnouncementModal({
           </h2>
 
           <p className="text-xs leading-relaxed text-white/75 sm:text-sm">{current.details}</p>
+
+          {current.id === 'not-badminton-2026' && (
+            <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FB9186]">
+                  <Trophy className="h-3.5 w-3.5" />
+                  Match Sequence · Groups A & B
+                </span>
+                <button
+                  onClick={() => setShowSchedule((s) => !s)}
+                  className="text-[11px] text-white/65 underline hover:text-white"
+                >
+                  {showSchedule ? 'Hide Schedule' : 'Show Schedule'}
+                </button>
+              </div>
+              {showSchedule && (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {BADMINTON_LEAGUE.matches.map((m) => (
+                      <div
+                        key={m.matchNo}
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-[11px]"
+                      >
+                        <span className="font-semibold text-[#FB9186]">M{m.matchNo}</span>
+                        <span className="truncate px-2 text-white">
+                          {m.teamOne} <span className="text-white/45">vs</span> {m.teamTwo}
+                        </span>
+                        <span className="text-[10px] text-white/45">{m.group}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <img
+                    src={BADMINTON_LEAGUE.scheduleImage}
+                    alt="Dynasty Badminton Match Sequence and Teams"
+                    className="w-full rounded-xl border border-white/10 object-contain"
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
           <p className="text-[11px] text-white/45">Issued by {current.issuedBy}</p>
 

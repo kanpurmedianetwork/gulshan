@@ -12,7 +12,7 @@ import { OverviewSection } from './components/OverviewSection';
 import { MANAGING_COMMITTEE_CANDIDATES, OFFICE_BEARER_CANDIDATES } from './data/portalData';
 import { usePortalState } from './hooks/usePortalState';
 
-const ANNOUNCEMENT_DISMISSED_KEY = 'gdwa_announcement_popup_seen_v1';
+const ANNOUNCEMENT_DISMISSED_KEY = 'gdwa_announcement_popup_seen_v2';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<PortalTab>('overview');
