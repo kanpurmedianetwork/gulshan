@@ -131,7 +131,7 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
           <div className="flex flex-col justify-between gap-4 border-b border-black/[0.08] pb-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C86D62]">
-                Managing Committee · MC-1 to MC-25
+                Managing Committee · GDWA Council
               </p>
               <h2 className="mt-1 font-serif text-2xl uppercase tracking-[0.12em] text-[#171615]">
                 Committee Candidates ({filteredMC.length})
@@ -162,15 +162,23 @@ export function CouncilSection({ inquiries, onSubmitInquiry }: CouncilSectionPro
                 className="flex items-center justify-between rounded-2xl border border-black/[0.07] bg-white px-5 py-4"
               >
                 <div className="flex items-center gap-3.5">
-                  <img
-                    src={mc.photo}
-                    alt={mc.name}
-                    className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-1 ring-black/10"
-                  />
+                  {mc.photo ? (
+                    <img
+                      src={mc.photo}
+                      alt={mc.name}
+                      className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-1 ring-black/10"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0E0D0C] font-serif text-xs font-medium text-[#FB9186]">
+                      {mc.initials}
+                    </div>
+                  )}
                   <div>
                     <p className="font-serif text-base text-[#171615]">{mc.name}</p>
                     <p className="text-xs text-[#7A746E]">
-                      Apt {mc.aptNo} · Tower {mc.tower}
+                      {mc.aptNo && mc.tower
+                        ? `Apt ${mc.aptNo} · Tower ${mc.tower}`
+                        : 'Managing Committee'}
                     </p>
                   </div>
                 </div>

@@ -52,10 +52,10 @@ export interface ManagingCommitteeCandidate {
   sNo: number;
   ballotNo: string;
   name: string;
-  aptNo: string;
-  tower: 'A' | 'B' | 'C';
+  aptNo?: string;
+  tower?: 'A' | 'B' | 'C';
   initials: string;
-  photo: string;
+  photo?: string;
 }
 
 export interface CouncilMinute {
@@ -124,16 +124,6 @@ function getFloorFromApt(apt: string): number {
 
 export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
   {
-    id: 'ob-p1',
-    ballotNo: 'P-1',
-    post: 'President',
-    name: 'Ajay Agrawal',
-    aptNo: 'C-3102',
-    tower: 'C',
-    initials: getInitials('Ajay Agrawal'),
-    photo: '/images/members/ob-p1.jpg',
-  },
-  {
     id: 'ob-p2',
     ballotNo: 'P-2',
     post: 'President',
@@ -152,26 +142,6 @@ export const OFFICE_BEARER_CANDIDATES: OfficeBearerCandidate[] = [
     tower: 'C',
     initials: getInitials('Jitendr Goel'),
     photo: '/images/members/ob-s1.jpg',
-  },
-  {
-    id: 'ob-s2',
-    ballotNo: 'S-2',
-    post: 'Secretary',
-    name: 'Tripti Gupta',
-    aptNo: 'B-902',
-    tower: 'B',
-    initials: getInitials('Tripti Gupta'),
-    photo: '/images/members/ob-s2.jpg',
-  },
-  {
-    id: 'ob-js1',
-    ballotNo: 'JS-1',
-    post: 'Joint Secretary',
-    name: 'Naman Gupta',
-    aptNo: 'B-1702',
-    tower: 'B',
-    initials: getInitials('Naman Gupta'),
-    photo: '/images/members/ob-js1.jpg',
   },
   {
     id: 'ob-js2',
@@ -220,8 +190,10 @@ const HIGHRES_PHOTO_BY_MC: Record<number, string> = {
   21: '/images/members/ob-s2.jpg',
 };
 
-export const MANAGING_COMMITTEE_CANDIDATES: ManagingCommitteeCandidate[] = RAW_MC.map(
-  ([sNo, ballotNo, name, aptNo]) => ({
+const EXCLUDED_COUNCIL_MC = new Set([1, 2, 3, 4, 16, 21, 22, 23, 24, 25]);
+
+export const MANAGING_COMMITTEE_CANDIDATES: ManagingCommitteeCandidate[] = [
+  ...RAW_MC.filter(([sNo]) => !EXCLUDED_COUNCIL_MC.has(sNo)).map(([sNo, ballotNo, name, aptNo]) => ({
     id: `mc-${sNo}`,
     sNo,
     ballotNo,
@@ -230,8 +202,22 @@ export const MANAGING_COMMITTEE_CANDIDATES: ManagingCommitteeCandidate[] = RAW_M
     tower: aptNo[0] as 'A' | 'B' | 'C',
     initials: getInitials(name),
     photo: HIGHRES_PHOTO_BY_MC[sNo] ?? `/images/members/mc-${sNo}.jpg`,
-  }),
-);
+  })),
+  {
+    id: 'mc-26',
+    sNo: 26,
+    ballotNo: 'MC-26',
+    name: 'Nitin Gupta',
+    initials: getInitials('Nitin Gupta'),
+  },
+  {
+    id: 'mc-27',
+    sNo: 27,
+    ballotNo: 'MC-27',
+    name: 'Manoj Sharma',
+    initials: getInitials('Manoj Sharma'),
+  },
+];
 
 // Verified residents compiled from GDWA Office Bearer & Managing Committee Election Ballot Papers (3rd May 2026)
 export const INITIAL_RESIDENTS: ResidentEntry[] = [
